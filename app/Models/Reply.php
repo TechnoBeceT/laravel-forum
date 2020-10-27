@@ -9,8 +9,15 @@ class Reply extends Model
 {
     use HasFactory;
 
+    protected $guarded = [];
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function thread()
+    {
+        return $this->belongsTo(Thread::class, 'thread_id');
     }
 }
