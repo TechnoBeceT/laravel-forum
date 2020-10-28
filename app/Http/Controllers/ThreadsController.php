@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Filters\ThreadFilters;
 use App\Http\Requests\StoreThreadRequest;
 use App\Models\Channel;
 use App\Models\Thread;
@@ -13,31 +14,20 @@ class ThreadsController extends Controller
 
     public function __construct()
     {
-        
         $this->middleware('auth')->except(['index', 'show']);
-
     }
+
+
     /**
      * Display a listing of the resource.
      *
      * @param  \App\Models\Channel  $channel
      * @return \Illuminate\Http\Response
      */
-    public function index(Channel $channel)
+    public function index(Channel $channel, ThreadFilters $filters)
     {
-        if($channel->exists) {
-            $threads = $channel->threads()->latest();
-        }else {
-            $threads = Thread::latest();
-        }
-
-        if($username = request('by')) {
-            $user = User::where('username', $username)->firstOrFail();
-            $threads->where('user_id', $user->id);
-        }
+        $threads = $this->getThreads($filters, $channel);
         
-        $threads = $threads->get();
-
         return view('threads.index', compact('threads'));
     }
 
@@ -114,4 +104,16 @@ class ThreadsController extends Controller
     {
         //
     }
+
+    private function getThreads($filters, $channel)
+    {
+        $threads = Thread::latest()->filter($filters);
+        
+        if($channel->exists) {
+            $threads->where('channel_id', $channel->id);
+        }
+        
+        return $threads = $threads->get();
+    }
+
 }
