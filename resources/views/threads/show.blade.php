@@ -30,6 +30,7 @@
             @foreach ($thread->replies as $reply)
                 @include('threads.reply')
             @endforeach
+            {{ $replies->links() }}
             @auth
                 <form method="POST" action="{{ route('reply_to_post', ['channel' => $thread->channel->slug, 'thread' => $thread->id]) }}" class="bg-white rounded px-8 pt-6 pb-8 mb-4">
                     @csrf
