@@ -16,12 +16,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
     return view('dashboard');
-})->name('dashboard');
+});
 
 Route::get('/threads', [ThreadsController::class, 'index'])->name('threads.index');
 Route::post('/threads', [ThreadsController::class, 'store'])->name('threads.post');
