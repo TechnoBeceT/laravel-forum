@@ -42,7 +42,7 @@ class RepliesController extends Controller
     public function store(Request $request, Thread $thread)
     {
         $reply = $thread->addReply([
-            'body'      => request('body'),
+            'body'      => $request->body,
             'user_id'   => auth()->id(),
         ]);
 
