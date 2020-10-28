@@ -16,7 +16,7 @@ class ParticipateInForumTest extends TestCase
     function unauthenticated_users_may_not_add_replies()
     {
         $this->expectException('Illuminate\Auth\AuthenticationException');
-        $thread = Thread::factory()->create();
+        $thread = create(Thread::class);
 
         $this->post('/threads/' . $thread->id . '/replies', []);
     }
@@ -24,11 +24,11 @@ class ParticipateInForumTest extends TestCase
     /** @test */
     function an_authenticated_user_may_participate_in_forum_threads()
     {
-        $this->be($user = User::factory()->create());
+        $this->signIn();
 
-        $thread = Thread::factory()->create();
+        $thread = create(Thread::class);
 
-        $reply = Reply::factory()->make();
+        $reply = make(Reply::class);
         $this->post('/threads/' . $thread->id . '/replies', $reply->toArray());
 
         $this->get($thread->path())->assertOk()->assertSee($reply->body);
