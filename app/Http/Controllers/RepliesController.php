@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreReplyRequest;
+use App\Models\Channel;
 use App\Models\Reply;
 use App\Models\Thread;
 use Illuminate\Http\Request;
@@ -38,11 +39,11 @@ class RepliesController extends Controller
      * Store a newly created resource in storage.
      *
      * @param  \App\Http\Requests\StoreReplyRequest  $request
-     * @param  \App\Models\Channel  $channelId
+     * @param  \App\Models\Channel  $channel
      * @param  \App\Models\Thread   $thread
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreReplyRequest $request, $channelId, Thread $thread)
+    public function store(StoreReplyRequest $request, Channel $channel, Thread $thread)
     {
         $reply = $thread->addReply([
             'body'      => $request->body,

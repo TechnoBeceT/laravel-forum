@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('dashboard');
 });
+
+Route::resource('threads', ThreadsController::class)->except(['show', 'index']);
+Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
 Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->name('threads.show');
-Route::resource('threads', ThreadsController::class)->except(['show']);
 Route::post('/threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply_to_post');

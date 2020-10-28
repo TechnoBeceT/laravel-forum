@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Models\Channel;
+use App\Models\Reply;
 use App\Models\Thread;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -39,7 +40,9 @@ class ThreadTest extends TestCase
     /** @test */
     function a_thread_has_replies()
     {
-        $this->assertInstanceOf(Collection::class, $this->thread->replies);
+        $reply = create(Reply::class, ['thread_id' => $this->thread->id]);
+        
+        $this->assertTrue($this->thread->replies->contains($reply));
     }
 
     /** @test */
