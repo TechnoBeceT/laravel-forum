@@ -15,10 +15,11 @@ class ParticipateInForumTest extends TestCase
     /** @test */
     function unauthenticated_users_may_not_add_replies()
     {
-        $this->expectException('Illuminate\Auth\AuthenticationException');
         $thread = create(Thread::class);
 
-        $this->post('/threads/' . $thread->id . '/replies', []);
+        $this->withExceptionHandling()
+            ->post($thread->path() . '/replies', [])
+            ->assertRedirect('/login');
     }
 
     /** @test */
@@ -29,7 +30,7 @@ class ParticipateInForumTest extends TestCase
         $thread = create(Thread::class);
 
         $reply = make(Reply::class);
-        $this->post('/threads/' . $thread->id . '/replies', $reply->toArray());
+        $this->post($thread->path() . '/replies', $reply->toArray());
 
         $this->get($thread->path())->assertOk()->assertSee($reply->body);
     }
