@@ -19,7 +19,5 @@ Route::get('/', function () {
     return view('dashboard');
 });
 
-Route::get('/threads', [ThreadsController::class, 'index'])->name('threads.index');
-Route::post('/threads', [ThreadsController::class, 'store'])->name('threads.post');
-Route::get('/threads/{thread}', [ThreadsController::class, 'show']);
+Route::resource('threads', ThreadsController::class);
 Route::post('/threads/{thread}/replies', [RepliesController::class, 'store'])->name('reply_to_post');

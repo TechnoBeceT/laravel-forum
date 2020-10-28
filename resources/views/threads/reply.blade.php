@@ -1,7 +1,7 @@
 <div class="flex flex-col p-2">
     <div class="flex items-center">
         <div class="w-8">
-            <img class="h-8 w-8 rounded-full object-cover" src="https://ui-avatars.com/api/?name=Beh%C3%A7et+Atalay&amp;color=7F9CF5&amp;background=EBF4FF" alt="Behçet Atalay">
+            <img class="h-8 w-8 rounded-full object-cover" src="{{ $reply->owner->profile_photo_url }}" alt="Behçet Atalay">
         </div>
         <div class="ml-6">
             <div class="mt-1 text-bold font-semibold hover:underline"><a href="#">{{ $reply->owner->name }}</a></div>
