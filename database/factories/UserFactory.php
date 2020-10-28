@@ -24,6 +24,7 @@ class UserFactory extends Factory
     {
         return [
             'name' => $this->faker->name,
+            'surname' => $this->faker->lastName,
             'username' => $this->faker->unique()->username,
             'email' => $this->faker->unique()->safeEmail,
             'email_verified_at' => now(),
