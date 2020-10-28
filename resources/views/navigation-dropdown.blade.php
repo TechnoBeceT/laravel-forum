@@ -15,6 +15,11 @@
                     <x-jet-nav-link href="{{ route('threads.index') }}" :active="request()->routeIs('threads.index')">
                         {{ __('All Threads') }}
                     </x-jet-nav-link>
+                    @auth
+                        <x-jet-nav-link href="{{ route('threads.create') }}" :active="request()->routeIs('threads.create')">
+                            {{ __('New Thread') }}
+                        </x-jet-nav-link>
+                    @endauth
                     <div class="hidden sm:flex sm:items-center sm:ml-6">
                         <x-jet-dropdown align="right" width="48">
                             <x-slot name="trigger">
