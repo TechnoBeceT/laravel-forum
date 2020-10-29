@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FavoritesController;
 use App\Http\Controllers\RepliesController;
 use App\Http\Controllers\ThreadsController;
 use Illuminate\Support\Facades\Route;
@@ -23,3 +24,4 @@ Route::resource('threads', ThreadsController::class)->except(['show', 'index']);
 Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
 Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->name('threads.show');
 Route::post('/threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply_to_post');
+Route::post('replies/{reply}/favorites', [FavoritesController::class, 'store'])->name('reply.favorite');
