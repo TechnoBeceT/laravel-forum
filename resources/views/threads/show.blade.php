@@ -16,6 +16,7 @@
                             <div class="mt-1 text-bold font-semibold hover:underline"><a href="{{ route('profile', $thread->creator->username) }}">{{ $thread->creator->username }}</a></div>
                             <div class="text-sm text-gray-600">{{ $thread->created_at->diffForHumans() }}</div>
                         </div>
+                        @can('update', $thread)
                         <div class="w-1/2 text-right">
                             <form method="POST" action="{{ $thread->path() }}">
                                 @csrf
@@ -29,6 +30,7 @@
                                 </button>
                             </form>
                         </div>
+                        @endcan
                     </div>
                     <div class="mt-4 text-center">
                         <p class="pt-5">{{ $thread->body }}</p>
