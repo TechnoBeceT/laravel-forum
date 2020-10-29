@@ -4,7 +4,7 @@
             <img class="h-8 w-8 rounded-full object-cover" src="{{ $reply->owner->profile_photo_url }}" alt="Behçet Atalay">
         </div>
         <div class="w-1/2 ml-6">
-            <div class="mt-1 text-bold font-semibold hover:underline"><a href="#">{{ $reply->owner->username }}</a></div>
+            <div class="mt-1 text-bold font-semibold hover:underline"><a href="{{ route('profile', $reply->owner->username) }}">{{ $reply->owner->username }}</a></div>
             <div class="text-sm text-gray-600">{{ $reply->created_at->diffForHumans() }}</div>
         </div>
         <div class="w-1/2 text-right">

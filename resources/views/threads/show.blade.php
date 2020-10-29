@@ -13,7 +13,7 @@
                             <img class="h-8 w-8 rounded-full object-cover" src="{{ $thread->creator->profile_photo_url }}" alt="Behçet Atalay">
                         </div>
                         <div class="ml-6">
-                            <div class="mt-1 text-bold font-semibold hover:underline"><a href="#">{{ $thread->creator->username }}</a></div>
+                            <div class="mt-1 text-bold font-semibold hover:underline"><a href="{{ route('profile', $thread->creator->username) }}">{{ $thread->creator->username }}</a></div>
                             <div class="text-sm text-gray-600">{{ $thread->created_at->diffForHumans() }}</div>
                         </div>
                     </div>

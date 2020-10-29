@@ -57,4 +57,14 @@ class User extends Authenticatable
     protected $appends = [
         'profile_photo_url',
     ];
+
+    public function getRouteKeyName()
+    {
+        return 'username';
+    }
+
+    public function threads()
+    {
+        return $this->hasMany(Thread::class, 'user_id');
+    }
 }
