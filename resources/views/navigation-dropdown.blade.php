@@ -31,16 +31,22 @@
                                 <x-jet-dropdown-link href="{{ route('threads.index') }}" :active="request()->routeIs('threads.index')">
                                     {{ __('All Threads') }}
                                 </x-jet-dropdown-link>
+                                <x-jet-dropdown-link href="/threads?popular=1" :active="request()->routeIs('threads.index')">
+                                    {{ __('Popular Threads') }}
+                                </x-jet-dropdown-link>
                                 <div class="border-t border-gray-100"></div>
                                 <x-jet-dropdown-link href="/threads?by={{auth()->user()->username}}" :active="request()->routeIs('threads.index')">
                                         {{ __('My Threads') }}
-                                    </x-jet-dropdown-link>
+                                </x-jet-dropdown-link>
                             </x-slot>
                         </x-jet-dropdown>
                     </div>
                     @else
                         <x-jet-nav-link href="{{ route('threads.index') }}" :active="request()->routeIs('threads.create')">
                             {{ __('All Threads') }}
+                        </x-jet-nav-link>
+                        <x-jet-nav-link href="/threads?popular=1" :active="request()->routeIs('threads.create')">
+                            {{ __('Popular Threads') }}
                         </x-jet-nav-link>
                     @endauth
                     @auth
