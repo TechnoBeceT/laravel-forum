@@ -67,4 +67,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Thread::class, 'user_id');
     }
+
+    public function activity()
+    {
+        return $this->hasMany(Activity::class, 'user_id');
+    }
 }
