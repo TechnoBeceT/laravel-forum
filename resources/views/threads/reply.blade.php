@@ -15,7 +15,7 @@
                 text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 
                 focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 
                 transition ease-in-out duration-150" {{ $reply->isFavorited() ? 'disabled' : ''}}>
-                    {{ $reply->favorites()->count() }} {{ \Str::plural('Favorite', $reply->favorites()->count()) }}
+                    {{ $reply->favorites_count }} {{ \Str::plural('Favorite', $reply->favorites_count) }}
                 </button>
             </form>
         </div>
