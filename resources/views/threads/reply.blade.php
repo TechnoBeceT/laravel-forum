@@ -9,9 +9,11 @@
                     <div class="mt-1 text-bold font-semibold hover:underline"><a href="{{ route('profile', $reply->owner->username) }}">{{ $reply->owner->username }}</a></div>
                     <div class="text-sm text-gray-600">{{ $reply->created_at->diffForHumans() }}</div>
                 </div>
-                <div class="w-1/2 text-right">
-                    <favorite :reply="{{$reply}}"></favorite>
-                </div>
+                @if(auth()->check())
+                    <div class="w-1/2 text-right">
+                        <favorite :reply="{{$reply}}"></favorite>
+                    </div>
+                @endif
             </div>
             <div class="mt-4 text-center">
                 <div v-if="editing">
