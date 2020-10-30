@@ -24,7 +24,7 @@ class ProfileTest extends TestCase
     /** @test */
     function profiles_display_all_threads_created_by_the_associated_user()
     {
-        $user = create(User::class);
+        $this->signIn($user = create(User::class));
 
         $thread = create(Thread::class, ['user_id' => $user->id]);
 
