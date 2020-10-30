@@ -3,8 +3,8 @@ require('./bootstrap');
 Vue.component("flash", () =>
     import ("./components/Flash/Success"));
 
-Vue.component("reply", () =>
-    import ("./components/Reply"));
+Vue.component("thread-view", () =>
+    import ("./pages/Thread"));
 
 const app = new Vue({
     el: '#app'

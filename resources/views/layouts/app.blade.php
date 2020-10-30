@@ -18,6 +18,12 @@
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.7.0/dist/alpine.js" defer></script>
         <script src="{{ asset('js/app.js') }}" defer></script>
+        <script>
+            window.App = {!! json_encode([
+                'signedIn'  => auth()->check(),
+                'user'      => auth()->user(),
+            ]) !!};
+        </script>
         <style>
             [v-cloak] > * { display:none }
             [v-cloak]::before { content: "loading…" }
