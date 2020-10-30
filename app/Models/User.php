@@ -34,10 +34,18 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array
      */
     protected $hidden = [
+        'name',
+        'surname',
+        'email',
         'password',
         'remember_token',
         'two_factor_recovery_codes',
         'two_factor_secret',
+        'current_team_id',
+        'email_verified_at',
+        'profile_photo_path',
+        'updated_at',
+        'created_at',
     ];
 
     /**

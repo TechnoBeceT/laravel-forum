@@ -46,26 +46,9 @@
                     </div>
                 </div>
             </div>
-            <replies :data="{{ $thread->replies}}" @removed="repliesCount--"></replies>
-            <div class="max-w-7xl mx-auto sm:px-6 py-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
-                    @auth
-                        <form method="POST" action="{{ route('reply.store', ['channel' => $thread->channel->slug, 'thread' => $thread->id]) }}" class="bg-white rounded px-8 pt-6 pb-8 mb-4">
-                            @csrf
-                            <div class="mb-4">
-                                <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="body" name="body" placeholder="Have something to say?" rows="5">{{ old('body') }}</textarea>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
-                                Post
-                                </button>
-                            </div>
-                        </form>
-                    @else
-                        <p class="text-center">Please <a href="{{ route('login')}}" class="mt-1 text-bold font-semibold hover:underline">sign in</a> to participate in this discussion.</p>
-                    @endif
-                </div>
-            </div>
+            <replies :data="{{ $thread->replies}}" 
+                @added="repliesCount++"
+                @removed="repliesCount--"></replies>
         </div>
     </thread-view>
 </x-app-layout>
