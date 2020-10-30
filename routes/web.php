@@ -29,4 +29,5 @@ Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'st
 Route::patch('/replies/{reply}', [RepliesController::class, 'update'])->name('reply.destroy');
 Route::delete('/replies/{reply}', [RepliesController::class, 'destroy'])->name('reply.destroy');
 Route::post('replies/{reply}/favorites', [FavoritesController::class, 'store'])->name('reply.favorite');
+Route::delete('replies/{reply}/favorites', [FavoritesController::class, 'destroy'])->name('reply.unfavorite');
 Route::get('profiles/{user}', [ProfilesController::class, 'show'])->name('profile');

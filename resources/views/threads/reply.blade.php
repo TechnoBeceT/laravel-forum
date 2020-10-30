@@ -10,17 +10,7 @@
                     <div class="text-sm text-gray-600">{{ $reply->created_at->diffForHumans() }}</div>
                 </div>
                 <div class="w-1/2 text-right">
-                    <form method="POST" action="{{ route('reply.favorite', $reply->id) }}">
-                        @csrf
-                        <button type="submit" 
-                        class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal 
-                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 
-                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 
-                        transition ease-in-out duration-150" {{ $reply->isFavorited() ? 'disabled' : ''}}>
-                            {{ $reply->favorites_count }} {{ \Str::plural('Favorite', $reply->favorites_count) }}
-                        </button>
-                    </form>
-                    
+                    <favorite :reply="{{$reply}}"></favorite>
                 </div>
             </div>
             <div class="mt-4 text-center">

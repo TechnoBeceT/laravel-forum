@@ -42602,10 +42602,10 @@ module.exports = function(module) {
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 Vue.component("flash", function () {
-  return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(2)]).then(__webpack_require__.bind(null, /*! ./components/Flash/Success */ "./resources/js/components/Flash/Success.vue"));
+  return Promise.all(/*! import() */[__webpack_require__.e(1), __webpack_require__.e(2)]).then(__webpack_require__.bind(null, /*! ./components/Flash/Success */ "./resources/js/components/Flash/Success.vue"));
 });
 Vue.component("reply", function () {
-  return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./components/Reply */ "./resources/js/components/Reply.vue"));
+  return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ./components/Reply */ "./resources/js/components/Reply.vue"));
 });
 var app = new Vue({
   el: '#app'
