@@ -7,7 +7,7 @@
                 </div>
                 <div class="w-1/2 ml-6">
                     <div class="mt-1 text-bold font-semibold hover:underline"><a :href="'/profiles/'+data.owner.username" v-text="data.owner.username"></a></div>
-                    <div class="text-sm text-gray-600">{{ data.created_at }}</div>
+                    <div class="text-sm text-gray-600"><span v-text="ago"></span></div>
                 </div>
 
                 <div v-if="signedIn" class="w-1/2 text-right">
@@ -64,6 +64,7 @@
 </template>
 <script>
     import Favorite from './Favorite';
+    import moment from 'moment';
 
     export default {
         props: ['data'],
@@ -79,6 +80,10 @@
         },
 
         computed: {
+            ago() {
+                return moment(this.data.created_at).fromNow();
+            },
+
             signedIn() {
                 return window.App.signedIn;
             },

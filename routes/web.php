@@ -25,6 +25,7 @@ Route::resource('threads', ThreadsController::class)->except(['show', 'index', '
 Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
 Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->name('threads.show');
 Route::delete('threads/{channel}/{thread}', [ThreadsController::class, 'destroy'])->name('threads.destory');
+Route::get('threads/{channel}/{thread}/replies', [RepliesController::class, 'index'])->name('reply.index');
 Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply.store');
 Route::patch('/replies/{reply}', [RepliesController::class, 'update'])->name('reply.destroy');
 Route::delete('/replies/{reply}', [RepliesController::class, 'destroy'])->name('reply.destroy');

@@ -6,6 +6,9 @@ Vue.component("flash", () =>
 Vue.component("thread-view", () =>
     import ("./pages/Thread"));
 
+Vue.component("paginator", () =>
+    import ("./components/Paginator"));
+
 const app = new Vue({
     el: '#app'
 });
