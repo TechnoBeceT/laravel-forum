@@ -27,7 +27,7 @@ __webpack_require__.r(__webpack_exports__);
   props: ['message'],
   data: function data() {
     return {
-      body: 'null',
+      body: '',
       show: false
     };
   },
@@ -39,7 +39,7 @@ __webpack_require__.r(__webpack_exports__);
     }
 
     window.events.$on('flash', function (message) {
-      _this.flash(message);
+      return _this.flash(message);
     });
   },
   methods: {

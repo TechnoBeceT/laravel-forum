@@ -31717,8 +31717,11 @@ module.exports = function(module) {
 
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
-Vue.component("flash.success", function () {
-  return Promise.all(/*! import() */[__webpack_require__.e(3), __webpack_require__.e(2)]).then(__webpack_require__.bind(null, /*! ./components/Flash/Success */ "./resources/js/components/Flash/Success.vue"));
+Vue.component("flash", function () {
+  return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(2)]).then(__webpack_require__.bind(null, /*! ./components/Flash/Success */ "./resources/js/components/Flash/Success.vue"));
+});
+Vue.component("reply", function () {
+  return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./components/Reply */ "./resources/js/components/Reply.vue"));
 });
 var app = new Vue({
   el: '#app'
@@ -31760,7 +31763,7 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 window.events = new Vue();
 
 window.flash = function (message) {
-  windows.events.$emit('flash', message);
+  window.events.$emit('flash', message);
 };
 
 /***/ }),

@@ -31,5 +31,5 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
 window.events = new Vue();
 window.flash = function(message) {
-    windows.events.$emit('flash', message);
-}
+    window.events.$emit('flash', message);
+};
