@@ -40,9 +40,12 @@ class ReadThreadsTest extends TestCase
     {
         $reply = create(Reply::class, ['thread_id' => $this->thread->id]);
 
-        $this->get($this->thread->path())
-            ->assertOk()
-            ->assertSee($reply->body);
+        $this->assertDatabaseHas('replies', [
+            'id' => $reply->id, 
+            'thread_id' => $reply->thread_id, 
+            'body' => $reply->body
+            ]);
+        $this->assertEquals(1, $reply->thread->fresh()->replies_count);
     }
 
     /** @test */
@@ -84,6 +87,17 @@ class ReadThreadsTest extends TestCase
         $response = $this->getJson('threads?popular=1')->json();
 
         $this->assertEquals([3,2, 0], array_column($response, 'replies_count'));
+    }
+
+    /** @test */
+    function a_user_can_filter_threads_by_those_that_unanswered()
+    {
+        $thread = create(Thread::class);
+        create(Reply::class, ['thread_id' => $thread->id]);
+
+        $response = $this->getJson('threads?unanswered=1')->json();
+
+        $this->assertCount(1, $response);
     }
 
     /** @test */

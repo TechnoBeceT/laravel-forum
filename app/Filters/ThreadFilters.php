@@ -6,7 +6,7 @@ use App\Models\User;
 
 class ThreadFilters extends Filters
 {
-    protected $filters = ['by', 'popular'];
+    protected $filters = ['by', 'popular', 'unanswered'];
 
     /**
      * Filter the query by given username
@@ -22,7 +22,7 @@ class ThreadFilters extends Filters
     }
 
     /**
-     * Filter the query according to most popular threads
+     * Filter the query according to most popular threads.
      * 
      * @param  string $username
      * @return mixed
@@ -30,5 +30,16 @@ class ThreadFilters extends Filters
     public function popular()
     {
         return $this->builder->reorder('replies_count', 'desc');
+    }
+
+    /**
+     * Filter the query according to unanswered threads.
+     * 
+     * @param  string $username
+     * @return mixed
+     */
+    public function unanswered()
+    {
+        return $this->builder->where('replies_count', 0);
     }
 }
