@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
     <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 pt-6">
+        <div id="post-{{$thread->id}}" data-postid="{{$thread->id}}" data-userid="{{ $thread->creator->id }}" class="max-w-7xl mx-auto sm:px-6 lg:px-8 pt-6">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
                 <div class="flex flex-col p-2">
                     <div class="flex items-center">

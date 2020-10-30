@@ -1,4 +1,4 @@
-<div class="flex flex-col p-2">
+<div id="post-{{$reply->id}}" data-postid="{{$reply->id}}" data-userid="{{ $reply->owner->id }}" class="flex flex-col p-2">
     <div class="flex items-center">
         <div class="w-8">
             <img class="h-8 w-8 rounded-full object-cover" src="{{ $reply->owner->profile_photo_url }}" alt="Behçet Atalay">

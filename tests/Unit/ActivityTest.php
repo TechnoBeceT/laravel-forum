@@ -43,6 +43,18 @@ class ActivityTest extends TestCase
     }
 
     /** @test */
+    function it_records_activity_when_a_reply_is_favorited()
+    {
+        $this->signIn();
+        
+        $reply = create(Reply::class);
+
+        $this->post('replies/' . $reply->id . '/favorites');
+
+        $this->assertEquals(3, Activity::count());
+    }
+
+    /** @test */
     function it_fetches_a_feed_for_any_user()
     {
         $this->signIn();
