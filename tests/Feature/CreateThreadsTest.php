@@ -84,9 +84,9 @@ class CreateThreadsTest extends TestCase
         $thread = create(Thread::class, ['user_id' => auth()->id()]);
         $reply = create(Reply::class, ['thread_id' => $thread->id]);
 
-        $response = $this->json('DELETE', $thread->path());
+        $this->delete($thread->path())
+            ->assertStatus(302);
 
-        $response->assertStatus(204);
         $this->assertDatabaseMissing('threads', ['id' => $thread->id]);
         $this->assertDatabaseMissing('replies', ['id' => $reply->id]);
         

@@ -46,7 +46,7 @@
             @endforeach
             {{ $replies->links() }}
             @auth
-                <form method="POST" action="{{ route('reply_to_post', ['channel' => $thread->channel->slug, 'thread' => $thread->id]) }}" class="bg-white rounded px-8 pt-6 pb-8 mb-4">
+                <form method="POST" action="{{ route('reply.store', ['channel' => $thread->channel->slug, 'thread' => $thread->id]) }}" class="bg-white rounded px-8 pt-6 pb-8 mb-4">
                     @csrf
                     <div class="mb-4">
                         <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="body" name="body" placeholder="Have something to say?" rows="5">{{ old('body') }}</textarea>

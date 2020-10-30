@@ -25,6 +25,7 @@ Route::resource('threads', ThreadsController::class)->except(['show', 'index', '
 Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
 Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->name('threads.show');
 Route::delete('threads/{channel}/{thread}', [ThreadsController::class, 'destroy'])->name('threads.destory');
-Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply_to_post');
+Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply.store');
+Route::delete('/replies/{reply}', [RepliesController::class, 'destroy'])->name('reply.destroy');
 Route::post('replies/{reply}/favorites', [FavoritesController::class, 'store'])->name('reply.favorite');
 Route::get('profiles/{user}', [ProfilesController::class, 'show'])->name('profile');

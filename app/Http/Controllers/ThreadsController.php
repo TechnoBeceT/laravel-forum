@@ -112,8 +112,7 @@ class ThreadsController extends Controller
     {
         $this->authorize('update', $thread);
         $thread->delete();
-
-        if (request()->wantsJson()) return response([], 204);
+        
         return redirect('/threads');
     }
 
