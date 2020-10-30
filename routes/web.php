@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\FavoritesController;
+use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\RepliesController;
 use App\Http\Controllers\ThreadsController;
+use App\Http\Controllers\ThreadSubscriptionsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,4 +33,9 @@ Route::patch('/replies/{reply}', [RepliesController::class, 'update'])->name('re
 Route::delete('/replies/{reply}', [RepliesController::class, 'destroy'])->name('reply.destroy');
 Route::post('replies/{reply}/favorites', [FavoritesController::class, 'store'])->name('reply.favorite');
 Route::delete('replies/{reply}/favorites', [FavoritesController::class, 'destroy'])->name('reply.unfavorite');
+Route::post('/threads/{channel}/{thread}/subscriptions', [ThreadSubscriptionsController::class, 'store']);
+Route::delete('/threads/{channel}/{thread}/subscriptions', [ThreadSubscriptionsController::class, 'destroy']);
+
 Route::get('profiles/{user}', [ProfilesController::class, 'show'])->name('profile');
+Route::get('profiles/{user}/notifications', [NotificationsController::class, 'index']);
+Route::delete('profiles/{user}/notifications/{notification}', [NotificationsController::class, 'destroy']);

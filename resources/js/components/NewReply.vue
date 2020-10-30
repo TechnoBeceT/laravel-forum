@@ -1,5 +1,5 @@
 <template>
-    <div class="max-w-7xl mx-auto sm:px-6 py-6 lg:px-8">
+    <div class="max-w-7xl mx-auto sm:px-6 pt-6 lg:px-8">
         <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
             <div v-if="signedIn">
                 <div class="bg-white rounded px-8 pt-6 pb-8 mb-4">

@@ -103,11 +103,11 @@ class ReadThreadsTest extends TestCase
     /** @test */
     function a_user_can_request_all_replies_for_a_given_thread()
     {
-        create(Reply::class, ['thread_id' => $this->thread->id], 2);
+        create(Reply::class, ['thread_id' => $this->thread->id], 40);
 
         $response = $this->getJson($this->thread->path() . '/replies')->json();
 
-        $this->assertCount(1, $response['data']);
-        $this->assertEquals(2, $response['total']);
+        $this->assertCount(20, $response['data']);
+        $this->assertEquals(40, $response['total']);
     }
 }
