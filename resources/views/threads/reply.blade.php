@@ -58,17 +58,13 @@
                         </button>
                     </div>
                     <div class="w-1/2 text-right">
-                        <form method="POST" action="{{ route('reply.destroy', $reply->id) }}">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" 
+                        <button
                             class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal 
                             text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 
                             focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 
-                            transition ease-in-out duration-150">
+                            transition ease-in-out duration-150" @click="destroy">
                                 DELETE
                             </button>
-                        </form>
                     </div>
                 </div>
             @endcan

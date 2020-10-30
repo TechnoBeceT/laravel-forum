@@ -88,6 +88,10 @@ class RepliesController extends Controller
         $this->authorize('update', $reply);
         
         $reply->update(request(['body']));
+
+        if(request()->wantsJson()) return response(['status' => 'Reply updated']);
+
+        return back();
     }
 
     /**
@@ -101,6 +105,8 @@ class RepliesController extends Controller
         $this->authorize('update', $reply);
         
         $reply->delete();
+
+        if(request()->wantsJson()) return response(['status' => 'Reply deleted']);
 
         return back();
     }
