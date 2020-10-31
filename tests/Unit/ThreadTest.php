@@ -6,8 +6,9 @@ use App\Models\Channel;
 use App\Models\Reply;
 use App\Models\Thread;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Collection;
+use App\Notifications\ThreadWasUpdated;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class ThreadTest extends TestCase
@@ -27,7 +28,7 @@ class ThreadTest extends TestCase
     function a_thread_can_make_a_string_path()
     {
         $thread = create(Thread::class);
- 
+
         $this->assertEquals("/threads/{$thread->channel->slug}/{$thread->id}", $thread->path());
     }
 
@@ -41,7 +42,7 @@ class ThreadTest extends TestCase
     function a_thread_has_replies()
     {
         $reply = create(Reply::class, ['thread_id' => $this->thread->id]);
-        
+
         $this->assertTrue($this->thread->replies->contains($reply));
     }
 
@@ -49,11 +50,24 @@ class ThreadTest extends TestCase
     function a_thread_can_add_a_reply()
     {
         $this->thread->addReply([
-            'body'      => 'Foobar',
-            'user_id'   => 1
+            'body' => 'Foobar',
+            'user_id' => 1
         ]);
 
         $this->assertCount(1, $this->thread->replies);
+    }
+
+    /** @test */
+    function a_thread_notifies_all_registered_subscribers_when_a_reply_is_added()
+    {
+        Notification::fake();
+
+        $this->signIn()->thread->subscribe()->addReply([
+            'body' => 'Foobar',
+            'user_id' => create(User::class)->id,
+        ]);
+
+        Notification::assertSentTo(auth()->user(), ThreadWasUpdated::class);
     }
 
     /** @test */
@@ -88,5 +102,19 @@ class ThreadTest extends TestCase
         $this->thread->subscribe();
 
         $this->assertTrue($this->thread->isSubscribedTo);
+    }
+
+    /** @test */
+    function a_thread_can_check_if_the_authenticated_user_has_read_all_replies()
+    {
+        $this->signIn();
+
+        tap(auth()->user(), function ($user) {
+            $this->assertTrue($this->thread->hasUpdatesFor($user));
+
+            $user->read($this->thread);
+
+            $this->assertFalse($this->thread->fresh()->hasUpdatesFor($user));
+        });
     }
 }

@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Filters\ThreadFilters;
 use App\Http\Requests\StoreThreadRequest;
+use App\Inspections\Spam;
 use App\Models\Channel;
 use App\Models\Thread;
-use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
@@ -14,7 +14,6 @@ use Illuminate\Http\Response;
 
 class ThreadsController extends Controller
 {
-
     /**
      * ThreadsController constructor.
      *
@@ -30,17 +29,33 @@ class ThreadsController extends Controller
      *
      * @param Channel $channel
      * @param ThreadFilters $filters
-     * @return Thread[]|Application
+     * @return \Illuminate\Contracts\View\View|\Illuminate\Database\Eloquent\Collection
      */
     public function index(Channel $channel, ThreadFilters $filters)
     {
         $threads = $this->getThreads($filters, $channel);
 
-        if(request()->wantsJson()) {
-            return $threads;
-        }
+        if (request()->wantsJson()) return $threads;
 
         return view('threads.index', compact('threads'));
+    }
+
+    /**
+     * Get threads with specified filters
+     *
+     * @param $filters
+     * @param $channel
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    private function getThreads($filters, $channel)
+    {
+        $threads = Thread::latest()->filter($filters);
+
+        if ($channel->exists) {
+            $threads->where('channel_id', $channel->id);
+        }
+
+        return $threads = $threads->get();
     }
 
     /**
@@ -57,15 +72,17 @@ class ThreadsController extends Controller
      * Store a newly created resource in storage.
      *
      * @param StoreThreadRequest $request
-     * @return Application
+     * @return Application|\Illuminate\Http\RedirectResponse
+     * @throws AuthorizationException
      */
     public function store(StoreThreadRequest $request)
     {
+        $this->validateThread();
         $thread = Thread::create([
-            'user_id'       => auth()->id(),
-            'channel_id'    => request('channel_id'),
-            'title'         => request('title'),
-            'body'          => request('body'),
+            'user_id' => auth()->id(),
+            'channel_id' => request('channel_id'),
+            'title' => request('title'),
+            'body' => request('body'),
         ]);
 
         return redirect($thread->path())
@@ -73,15 +90,29 @@ class ThreadsController extends Controller
     }
 
     /**
+     * Validate reply action before to save
+     *
+     * @param Thread|null $thread
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    protected function validateThread($thread = null)
+    {
+        if ($thread) $this->authorize('update', $thread);
+        resolve(Spam::class)->detect(request('body'));
+    }
+
+    /**
      * Display the specified resource.
      *
      * @param Channel $channel
      * @param Thread $thread
-     * @return Application
-     *
+     * @return \Illuminate\Contracts\View\View
      */
     public function show(Channel $channel, Thread $thread)
     {
+        if (auth()->check()) {
+            auth()->user()->read($thread);
+        }
         return view('threads.show', compact('thread'));
     }
 
@@ -113,36 +144,15 @@ class ThreadsController extends Controller
      *
      * @param Channel $channel
      * @param Thread $thread
-     * @return Application
+     * @return \Illuminate\Http\RedirectResponse
      * @throws AuthorizationException
-     * @throws \Exception
      */
     public function destroy(Channel $channel, Thread $thread)
     {
-        $this->authorize('update', $thread);
+        $this->validateThread($thread);
         $thread->delete();
 
-        if(request()->wantsJson()) return response(['status' => 'Thread deleted']);
-
         return redirect('/threads');
-    }
-
-    /**
-     * Get threads with specified filters
-     *
-     * @param $filters
-     * @param $channel
-     * @return Thread[]
-     */
-    private function getThreads($filters, $channel)
-    {
-        $threads = Thread::latest()->filter($filters);
-
-        if($channel->exists) {
-            $threads->where('channel_id', $channel->id);
-        }
-
-        return $threads = $threads->get();
     }
 
 }

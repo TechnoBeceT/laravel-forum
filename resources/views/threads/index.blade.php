@@ -17,9 +17,13 @@
                                 <div class="mt-1 text-bold font-semibold hover:underline"><a href="{{ route('profile', $thread->creator->username) }}">{{ $thread->creator->username }}</a></div>
                                 <div class="text-sm text-gray-600">{{ $thread->created_at->diffForHumans() }}</div>
                             </div>
-                            <div class="w-1/3 text-center">
-                                <a href="{{ $thread->path() }}" class="block mt-1 text-lg leading-tight font-semibold text-gray-900 hover:underline">{{ $thread->title }}</a>
-                            </div>
+                                <div class="w-1/3 text-center">
+                                    @if (auth()->check() && $thread->hasUpdatesFor(auth()->user()))
+                                        <a href="{{ $thread->path() }}" class="block mt-1 text-lg leading-tight font-extrabold text-blue-900 hover:underline">{{ $thread->title }}</a>
+                                    @else
+                                        <a href="{{ $thread->path() }}" class="block mt-1 text-lg leading-tight font-bold text-gray-900 hover:underline">{{ $thread->title }}</a>
+                                    @endif
+                                </div>
                             <div class="w-1/3 text-right">
                                 <div class="text-sm text-gray-600">0 visitors</div>
                                 <div class="text-sm text-gray-600">{{ $thread->replies_count }} replies</div>

@@ -87,6 +87,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -110,6 +113,8 @@ __webpack_require__.r(__webpack_exports__);
         flash('Your reply has been posted.');
 
         _this.$emit('created', data);
+      })["catch"](function (error) {
+        flash(error.response.data, 'error');
       });
     }
   }
@@ -258,6 +263,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -288,12 +301,33 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    editReply: function editReply() {
+      this._beforeEditingCache = this.body;
+      this.editing = true;
+    },
+    cancelEdit: function cancelEdit() {
+      this.body = this._beforeEditingCache;
+      this._beforeEditingCache = null;
+      this.editing = false;
+    },
     update: function update() {
+      var _this2 = this;
+
       axios.patch('/replies/' + this.data.id, {
         body: this.body
+      }).then(function (_ref) {
+        var data = _ref.data;
+        _this2._beforeEditingCache = null;
+        _this2.editing = false;
+        flash('Your reply has been updated.');
+
+        _this2.$emit('created', data);
+      })["catch"](function (error) {
+        _this2.body = _this2._beforeEditingCache;
+        _this2._beforeEditingCache = null;
+        _this2.editing = false;
+        flash(error.response.data, 'error');
       });
-      this.editing = false;
-      flash('Updated.');
     },
     destroy: function destroy() {
       axios["delete"]('/replies/' + this.data.id);
@@ -786,7 +820,7 @@ var render = function() {
                         },
                         [
                           _vm._v(
-                            "\n                    Post\n                    "
+                            "\n                        Post\n                    "
                           )
                         ]
                       )
@@ -803,7 +837,7 @@ var render = function() {
                   staticClass: "mt-1 text-bold font-semibold hover:underline",
                   attrs: { href: "/login" }
                 },
-                [_vm._v("sign in")]
+                [_vm._v("sign\n            in")]
               ),
               _vm._v(" to participate in this discussion.")
             ])
@@ -963,7 +997,7 @@ var render = function() {
                         },
                         [
                           _vm._v(
-                            "\n                        Edit Reply\n                        "
+                            "\n                            Edit Reply\n                        "
                           )
                         ]
                       ),
@@ -1010,7 +1044,7 @@ var render = function() {
                           },
                           [
                             _vm._v(
-                              "\n                        Save\n                        "
+                              "\n                            Save\n                        "
                             )
                           ]
                         ),
@@ -1020,15 +1054,11 @@ var render = function() {
                           {
                             staticClass:
                               "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline",
-                            on: {
-                              click: function($event) {
-                                _vm.editing = false
-                              }
-                            }
+                            on: { click: _vm.cancelEdit }
                           },
                           [
                             _vm._v(
-                              "\n                        Cancel\n                        "
+                              "\n                            Cancel\n                        "
                             )
                           ]
                         )
@@ -1052,14 +1082,10 @@ var render = function() {
                   "button",
                   {
                     staticClass:
-                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal \n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 \n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 \n                    transition ease-in-out duration-150",
-                    on: {
-                      click: function($event) {
-                        _vm.editing = true
-                      }
-                    }
+                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
+                    on: { click: _vm.editReply }
                   },
-                  [_vm._v("\n                        Edit\n                ")]
+                  [_vm._v("\n                    Edit\n                ")]
                 )
               ]),
               _vm._v(" "),
@@ -1068,10 +1094,10 @@ var render = function() {
                   "button",
                   {
                     staticClass:
-                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal \n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 \n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 \n                    transition ease-in-out duration-150",
+                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
                     on: { click: _vm.destroy }
                   },
-                  [_vm._v("\n                        DELETE\n                ")]
+                  [_vm._v("\n                    DELETE\n                ")]
                 )
               ])
             ])

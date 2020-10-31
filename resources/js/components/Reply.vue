@@ -3,10 +3,12 @@
         <div :id="'post-'+id" :data-postid="id" :data-userid="data.user_id" class="flex flex-col p-2">
             <div class="flex items-center">
                 <div class="w-8">
-                    <img class="h-8 w-8 rounded-full object-cover" :src="data.owner.profile_photo_url" :alt="data.owner.username">
+                    <img class="h-8 w-8 rounded-full object-cover" :src="data.owner.profile_photo_url"
+                         :alt="data.owner.username">
                 </div>
                 <div class="w-1/2 ml-6">
-                    <div class="mt-1 text-bold font-semibold hover:underline"><a :href="'/profiles/'+data.owner.username" v-text="data.owner.username"></a></div>
+                    <div class="mt-1 text-bold font-semibold hover:underline"><a
+                        :href="'/profiles/'+data.owner.username" v-text="data.owner.username"></a></div>
                     <div class="text-sm text-gray-600"><span v-text="ago"></span></div>
                 </div>
 
@@ -19,16 +21,22 @@
                     <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
                         <div class="mb-4">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="body">
-                            Edit Reply
+                                Edit Reply
                             </label>
-                            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" v-model="body" name="body" id="body" rows=5 autofocus></textarea>
+                            <textarea
+                                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                v-model="body" name="body" id="body" rows=5 autofocus></textarea>
                         </div>
                         <div class="flex items-center justify-between">
-                            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" @click="update">
-                            Save
+                            <button
+                                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                                @click="update">
+                                Save
                             </button>
-                            <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" @click="editing = false">
-                            Cancel
+                            <button
+                                class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                                @click="cancelEdit">
+                                Cancel
                             </button>
                         </div>
                     </div>
@@ -41,20 +49,20 @@
             <div v-if="canUpdate" class="flex">
                 <div class="w-1/2 text-left">
                     <button
-                        class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal 
-                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 
-                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 
-                        transition ease-in-out duration-150" @click="editing = true">
-                            Edit
+                        class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
+                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
+                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
+                        transition ease-in-out duration-150" @click="editReply">
+                        Edit
                     </button>
                 </div>
                 <div class="w-1/2 text-right">
                     <button
-                        class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal 
-                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 
-                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25 
+                        class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
+                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
+                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
                         transition ease-in-out duration-150" @click="destroy">
-                            DELETE
+                        DELETE
                     </button>
                 </div>
             </div>
@@ -63,52 +71,68 @@
     </div>
 </template>
 <script>
-    import Favorite from './Favorite';
-    import moment from 'moment';
+import Favorite from './Favorite';
+import moment from 'moment';
 
-    export default {
-        props: ['data'],
-        
-        components: { Favorite },
-        
-        data() {
-            return {
-                editing: false,
-                id: this.data.id,
-                body: this.data.body,
-            }
+export default {
+    props: ['data'],
+
+    components: {Favorite},
+
+    data() {
+        return {
+            editing: false,
+            id: this.data.id,
+            body: this.data.body,
+        }
+    },
+
+    computed: {
+        ago() {
+            return moment(this.data.created_at).fromNow();
         },
 
-        computed: {
-            ago() {
-                return moment(this.data.created_at).fromNow();
-            },
-
-            signedIn() {
-                return window.App.signedIn;
-            },
-
-            canUpdate() {
-                return this.authorize(user => this.data.user_id == user.id);
-            }
+        signedIn() {
+            return window.App.signedIn;
         },
 
-        methods: {
-            update() {
-                axios.patch('/replies/' + this.data.id, {
-                    body: this.body
-                });
+        canUpdate() {
+            return this.authorize(user => this.data.user_id == user.id);
+        }
+    },
 
+    methods: {
+        editReply() {
+            this._beforeEditingCache = this.body;
+            this.editing = true;
+        },
+
+        cancelEdit() {
+            this.body = this._beforeEditingCache;
+            this._beforeEditingCache = null;
+            this.editing = false;
+        },
+
+        update() {
+            axios.patch('/replies/' + this.data.id, {
+                body: this.body
+            }).then(({data}) => {
+                this._beforeEditingCache = null;
                 this.editing = false;
+                flash('Your reply has been updated.');
+                this.$emit('created', data);
+            }).catch(error => {
+                this.body = this._beforeEditingCache;
+                this._beforeEditingCache = null;
+                this.editing = false;
+                flash(error.response.data, 'error');
+            });
+        },
 
-                flash('Updated.')
-            },
-
-            destroy() {
-                axios.delete('/replies/' + this.data.id);
-
-                this.$emit('deleted', this.data.id);
-            }
+        destroy() {
+            axios.delete('/replies/' + this.data.id);
+            this.$emit('deleted', this.data.id);
         }
     }
+}
 </script>

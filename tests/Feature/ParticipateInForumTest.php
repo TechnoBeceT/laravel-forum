@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Reply;
 use App\Models\Thread;
-use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Tests\TestCase;
 
@@ -42,7 +41,7 @@ class ParticipateInForumTest extends TestCase
         $this->withExceptionHandling()->signIn();
 
         $thread = create(Thread::class);
-        $reply  = make(Reply::class, ['body' => null]);
+        $reply = make(Reply::class, ['body' => null]);
 
         $this->post($thread->path() . '/replies', $reply->toArray())
             ->assertSessionHasErrors('body');
@@ -68,7 +67,7 @@ class ParticipateInForumTest extends TestCase
         $this->signIn();
         $reply = create(Reply::class, ['user_id' => auth()->id()]);
 
-        
+
         $this->delete("/replies/{$reply->id}")
             ->assertStatus(302);
 
@@ -87,7 +86,7 @@ class ParticipateInForumTest extends TestCase
 
         $this->signIn()
             ->patch("/replies/{$reply->id}")
-            ->assertStatus(403);
+            ->assertStatus(422);
     }
 
     /** @test */
@@ -100,5 +99,20 @@ class ParticipateInForumTest extends TestCase
         $this->patch("/replies/{$reply->id}", ['body' => $updatedReply]);
 
         $this->assertDatabaseHas('replies', ['id' => $reply->id, 'body' => $updatedReply]);
+    }
+
+    /** @test */
+    function replies_that_contain_spam_may_not_be_created()
+    {
+        $this->signIn();
+
+        $thread = create(Thread::class);
+
+        $reply = make(Reply::class, [
+            'body' => 'Yahoo Customer Support',
+        ]);
+
+        $this->post($thread->path() . '/replies', $reply->toArray())
+            ->assertStatus(422);
     }
 }
