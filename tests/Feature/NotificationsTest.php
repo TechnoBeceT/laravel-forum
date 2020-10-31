@@ -2,21 +2,27 @@
 
 namespace Tests\Feature;
 
-use App\Models\Thread;
-use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Models\User;
+use App\Models\Thread;
+use App\Models\Notification;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 
 class NotificationsTest extends TestCase
 {
     use DatabaseMigrations;
 
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        $this->signIn();
+        $this->thread = create(Thread::class);
+    }
+
     /** @test */
     function a_notification_is_prepared_when_a_subscribed_thread_receives_a_new_reply_that_is_not_by_the_curren_user()
     {
-        $this->signIn();
 
         $thread = create(Thread::class)->subscribe();
 
@@ -38,38 +44,22 @@ class NotificationsTest extends TestCase
     /** @test */
     function a_user_can_fetch_their_unread_notifications()
     {
-        $this->signIn();
-        $user = auth()->user();
-
-        $thread = create(Thread::class)->subscribe();
-
-        $thread->addReply([
-            'user_id'   => create(User::class)->id,
-            'body'      => 'Some reply here'
-        ]);
-
-        $response = $this->getJson("profiles/{$user->username}/notifications")->json();
-
-        $this->assertCount(1, $response);
+        create(Notification::class);
+        
+        $this->assertCount(1, $this->getJson('profiles/' . auth()->user()->username . '/notifications')->json());
     }
 
     /** @test */
     function a_user_can_mark_a_notification_as_read()
     {
-        $this->signIn();
-        $user = auth()->user();
+        create(Notification::class);
 
-        $thread = create(Thread::class)->subscribe();
+        tap(auth()->user(), function ($user) {
+            $this->assertCount(1, $user->unreadNotifications);
 
-        $thread->addReply([
-            'user_id'   => create(User::class)->id,
-            'body'      => 'Some reply here'
-        ]);
+            $this->delete("profiles/{$user->username}/notifications/" . $user->unreadNotifications->first()->id);
 
-        $notification = $user->unreadNotifications->first()->id;
-
-        $this->delete("profiles/{$user->username}/notifications/{$notification}");
-
-        $this->assertCount(0, $user->fresh()->unreadNotifications);
+            $this->assertCount(0, $user->fresh()->unreadNotifications);
+        });
     }
 }
