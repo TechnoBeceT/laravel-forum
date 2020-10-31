@@ -5,8 +5,6 @@ namespace App\Notifications;
 use App\Models\Reply;
 use App\Models\Thread;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class ThreadWasUpdated extends Notification
@@ -25,13 +23,13 @@ class ThreadWasUpdated extends Notification
     public function __construct(Thread $thread, Reply $reply)
     {
         $this->thread = $thread;
-        $this->reply  = $reply;
+        $this->reply = $reply;
     }
 
     /**
      * Get the notification's delivery channels.
      *
-     * @param  mixed  $notifiable
+     * @param mixed $notifiable
      * @return array
      */
     public function via($notifiable)
@@ -42,14 +40,14 @@ class ThreadWasUpdated extends Notification
     /**
      * Get the array representation of the notification.
      *
-     * @param  mixed  $notifiable
+     * @param mixed $notifiable
      * @return array
      */
     public function toArray($notifiable)
     {
         return [
-            'message'   => $this->reply->owner->name . ' replied to' . $this->thread->title,
-            'link'      => $this->thread->path()
+            'message' => $this->reply->owner->name . ' replied to' . $this->thread->title,
+            'link' => $this->thread->path()
         ];
     }
 }

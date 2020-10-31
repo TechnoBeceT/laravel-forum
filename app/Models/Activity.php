@@ -5,39 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * App\Models\Activity
- *
- * @property int $id
- * @property int $user_id
- * @property string $type
- * @property int $subject_id
- * @property string $subject_type
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read Model|\Eloquent $subject
- * @method static \Illuminate\Database\Eloquent\Builder|Activity newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Activity newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Activity query()
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereSubjectId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereSubjectType($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereType($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Activity whereUserId($value)
- * @mixin \Eloquent
- */
 class Activity extends Model
 {
     use HasFactory;
 
+    /**
+     * Don't auto-apply mass assigment protection.
+     *
+     * @var array
+     */
     protected $guarded = [];
-
-    public function subject()
-    {
-        return $this->morphTo();
-    }
 
     public static function feed($user, $take = 50)
     {
@@ -49,5 +26,10 @@ class Activity extends Model
             ->groupBy(function ($activity) {
                 return $activity->created_at->format('Y-m-d');
             });
+    }
+
+    public function subject()
+    {
+        return $this->morphTo();
     }
 }

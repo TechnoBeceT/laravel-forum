@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Events\ThreadHasNewReply;
 use App\Models\Traits\RecordsActivity;
-use App\Notifications\ThreadWasUpdated;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -51,10 +51,25 @@ class Thread extends Model
      */
     protected $guarded = [];
 
+    /**
+     * The relations to eager load on every query.
+     *
+     * @var array
+     */
     protected $with = ['creator', 'channel'];
 
+    /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array
+     */
     protected $appends = ['isSubscribedTo'];
 
+    /**
+     * Bootstrap the model and its traits.
+     *
+     * @return void
+     */
     protected static function boot()
     {
         parent::boot();
@@ -94,20 +109,16 @@ class Thread extends Model
         return $this->belongsTo(Channel::class, 'channel_id');
     }
 
-    public function replies()
-    {
-        return $this->hasMany(Reply::class, 'thread_id');
-    }
-
     public function addReply($reply)
     {
         $reply = $this->replies()->create($reply);
+        event(new ThreadHasNewReply($this, $reply));
+        return $reply;
+    }
 
-        $this->subscriptions->filter(function ($subscription) use ($reply){
-            return $subscription->user_id != $reply->user_id;
-        })->each->notify($reply);
-
-        return  $reply;
+    public function replies()
+    {
+        return $this->hasMany(Reply::class, 'thread_id');
     }
 
     public function scopeFilter($query, $filters)
@@ -118,10 +129,15 @@ class Thread extends Model
     public function subscribe($userId = null)
     {
         $this->subscriptions()->create([
-            'user_id'   => $userId ?: auth()->id(),
+            'user_id' => $userId ?: auth()->id(),
         ]);
 
         return $this;
+    }
+
+    public function subscriptions()
+    {
+        return $this->hasMany(ThreadSubscription::class, 'thread_id');
     }
 
     public function unsubscribe($userId = null)
@@ -129,11 +145,6 @@ class Thread extends Model
         $this->subscriptions()
             ->where('user_id', $userId ?: auth()->id())
             ->delete();
-    }
-
-    public function subscriptions()
-    {
-        return $this->hasMany(ThreadSubscription::class, 'thread_id');
     }
 
     public function getIsSubscribedToAttribute()

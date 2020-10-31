@@ -7,22 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 trait Favoritable
 {
-    
+
+    /**
+     * Bootstrap the model and its traits.
+     *
+     * @return void
+     */
     protected static function bootFavoritable()
     {
         static::deleting(function ($model) {
             $model->favorites->each->delete();
         });
-    }
-
-    /**
-     * A reply can be favorited.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
-     */
-    public function favorites()
-    {
-        return $this->morphMany(Favorite::class, 'favorited');
     }
 
     /**
@@ -37,6 +32,16 @@ trait Favoritable
         if (!$this->favorites()->where($attributes)->exists()) {
             return $this->favorites()->create($attributes);
         }
+    }
+
+    /**
+     * A reply can be favorited.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function favorites()
+    {
+        return $this->morphMany(Favorite::class, 'favorited');
     }
 
     /**
@@ -56,9 +61,9 @@ trait Favoritable
      *
      * @return boolean
      */
-    public function isFavorited()
+    public function getIsFavoritedAttribute()
     {
-        return !! $this->favorites->where('user_id', auth()->id())->count();
+        return $this->isFavorited();
     }
 
     /**
@@ -66,9 +71,9 @@ trait Favoritable
      *
      * @return boolean
      */
-    public function getIsFavoritedAttribute()
+    public function isFavorited()
     {
-        return $this->isFavorited();
+        return !!$this->favorites->where('user_id', auth()->id())->count();
     }
 
     /**
