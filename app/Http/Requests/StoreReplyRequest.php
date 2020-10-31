@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Exceptions\ThrottleException;
+use App\Models\Reply;
 use App\Rules\SpamFree;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreReplyRequest extends FormRequest
@@ -14,8 +17,14 @@ class StoreReplyRequest extends FormRequest
      */
     public function authorize()
     {
-        return auth()->check();
+        return \Gate::allows('create', new Reply);
     }
+
+    protected function failedAuthorization()
+    {
+        throw new ThrottleException(__('You are posting too frequently. Please take a break. :)'));
+    }
+
 
     /**
      * Get the validation rules that apply to the request.

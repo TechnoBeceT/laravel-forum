@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 use App\Filters\ThreadFilters;
 use App\Http\Requests\StoreReplyRequest;
 use App\Http\Requests\StoreThreadRequest;
-use App\Inspections\Spam;
 use App\Models\Channel;
 use App\Models\Thread;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class ThreadsController extends Controller

@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreReplyRequest;
-use App\Inspections\Spam;
+use App\Http\Requests\UpdateReplyRequest;
 use App\Models\Channel;
 use App\Models\Reply;
 use App\Models\Thread;
-use Illuminate\Http\Request;
 
 class RepliesController extends Controller
 {
@@ -52,20 +51,10 @@ class RepliesController extends Controller
      */
     public function store(StoreReplyRequest $request, Channel $channel, Thread $thread)
     {
-        if (\Gate::denies('create', new Reply)) {
-            return response('You are posting too frequently. Please take a break. :)', 422);
-        }
-
-        try {
-            $reply = $thread->addReply([
-                'body' => $request->body,
-                'user_id' => auth()->id(),
-            ]);
-        }catch (\Exception $e) {
-            return response('Sorry, your reply could not be saved at this time.', 422);
-        }
-
-        return $reply->load('owner');
+        return $thread->addReply([
+            'body' => $request->body,
+            'user_id' => auth()->id(),
+        ])->load('owner');
     }
 
     /**
@@ -93,18 +82,13 @@ class RepliesController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param StoreReplyRequest $request
+     * @param UpdateReplyRequest $request
      * @param Reply $reply
      * @return \Illuminate\Http\Response
      */
-    public function update(StoreReplyRequest $request, Reply $reply)
+    public function update(UpdateReplyRequest $request, Reply $reply)
     {
-        try {
-            $this->authorize('update', $reply);
-            $reply->update(request(['body']));
-        }catch (\Exception $e) {
-            return response('Sorry, your reply could not be saved at this time.', 422);
-        }
+        $reply->update(request(['body']));
 
         return response(['status' => 'Reply updated']);
     }

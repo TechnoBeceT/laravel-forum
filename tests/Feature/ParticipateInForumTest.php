@@ -86,7 +86,7 @@ class ParticipateInForumTest extends TestCase
 
         $this->signIn()
             ->patch("/replies/{$reply->id}")
-            ->assertStatus(302);
+            ->assertStatus(401);
     }
 
     /** @test */
@@ -120,6 +120,7 @@ class ParticipateInForumTest extends TestCase
     /** @test */
     function users_may_only_reply_a_maximum_of_once_per_minute()
     {
+        $this->withExceptionHandling();
         $this->signIn();
         $thread = create(Thread::class);
 
@@ -131,7 +132,7 @@ class ParticipateInForumTest extends TestCase
             ->assertStatus(201);
 
         $this->post($thread->path() . '/replies', $reply->toArray())
-            ->assertStatus(422);
+            ->assertStatus(429);
 
     }
 }
