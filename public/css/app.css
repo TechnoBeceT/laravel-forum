@@ -18276,6 +18276,10 @@ video {
   height: 100vh;
 }
 
+.text-xxs {
+  font-size: 0.70rem;
+}
+
 .text-xs {
   font-size: 0.75rem;
 }
@@ -60651,6 +60655,10 @@ video {
     height: 100vh;
   }
 
+  .sm\:text-xxs {
+    font-size: 0.70rem;
+  }
+
   .sm\:text-xs {
     font-size: 0.75rem;
   }
@@ -102959,6 +102967,10 @@ video {
 
   .md\:h-screen {
     height: 100vh;
+  }
+
+  .md\:text-xxs {
+    font-size: 0.70rem;
   }
 
   .md\:text-xs {
@@ -145271,6 +145283,10 @@ video {
     height: 100vh;
   }
 
+  .lg\:text-xxs {
+    font-size: 0.70rem;
+  }
+
   .lg\:text-xs {
     font-size: 0.75rem;
   }
@@ -187579,6 +187595,10 @@ video {
 
   .xl\:h-screen {
     height: 100vh;
+  }
+
+  .xl\:text-xxs {
+    font-size: 0.70rem;
   }
 
   .xl\:text-xs {

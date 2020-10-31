@@ -1111,7 +1111,13 @@ var render = function() {
       attrs: { type: "submit" },
       on: { click: _vm.subscribe }
     },
-    [_vm._v("\n                Subscribe\n")]
+    [
+      _vm._v(
+        "\n    " +
+          _vm._s(_vm.active === true ? "Unsubscribe" : "Subscribe") +
+          "\n"
+      )
+    ]
   )
 }
 var staticRenderFns = []

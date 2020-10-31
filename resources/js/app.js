@@ -9,6 +9,9 @@ Vue.component("thread-view", () =>
 Vue.component("paginator", () =>
     import ("./components/Paginator"));
 
+Vue.component("user-notifications", () =>
+    import ("./components/UserNotifications.vue"));
+
 const app = new Vue({
     el: '#app'
 });

@@ -42602,13 +42602,16 @@ module.exports = function(module) {
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 Vue.component("flash", function () {
-  return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./components/Flash/Success */ "./resources/js/components/Flash/Success.vue"));
+  return Promise.all(/*! import() */[__webpack_require__.e(2), __webpack_require__.e(5)]).then(__webpack_require__.bind(null, /*! ./components/Flash/Success */ "./resources/js/components/Flash/Success.vue"));
 });
 Vue.component("thread-view", function () {
   return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ./pages/Thread */ "./resources/js/pages/Thread.vue"));
 });
 Vue.component("paginator", function () {
   return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./components/Paginator */ "./resources/js/components/Paginator.vue"));
+});
+Vue.component("user-notifications", function () {
+  return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./components/UserNotifications.vue */ "./resources/js/components/UserNotifications.vue"));
 });
 var app = new Vue({
   el: '#app'
