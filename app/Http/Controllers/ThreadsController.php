@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Filters\ThreadFilters;
+use App\Http\Requests\StoreReplyRequest;
 use App\Http\Requests\StoreThreadRequest;
 use App\Inspections\Spam;
 use App\Models\Channel;
@@ -72,12 +73,11 @@ class ThreadsController extends Controller
      * Store a newly created resource in storage.
      *
      * @param StoreThreadRequest $request
-     * @return Application|\Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\RedirectResponse
      * @throws AuthorizationException
      */
     public function store(StoreThreadRequest $request)
     {
-        $this->validateThread();
         $thread = Thread::create([
             'user_id' => auth()->id(),
             'channel_id' => request('channel_id'),
@@ -87,18 +87,6 @@ class ThreadsController extends Controller
 
         return redirect($thread->path())
             ->with('flash', __('Your thread has been published.'));
-    }
-
-    /**
-     * Validate reply action before to save
-     *
-     * @param Thread|null $thread
-     * @throws \Illuminate\Auth\Access\AuthorizationException
-     */
-    protected function validateThread($thread = null)
-    {
-        if ($thread) $this->authorize('update', $thread);
-        resolve(Spam::class)->detect(request('body'));
     }
 
     /**
@@ -130,11 +118,11 @@ class ThreadsController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param Request $request
+     * @param StoreReplyRequest $request
      * @param Thread $thread
-     * @return Response
+     * @return void
      */
-    public function update(Request $request, Thread $thread)
+    public function update(StoreReplyRequest $request, Thread $thread)
     {
         //
     }
@@ -149,7 +137,7 @@ class ThreadsController extends Controller
      */
     public function destroy(Channel $channel, Thread $thread)
     {
-        $this->validateThread($thread);
+        $this->authorize('update', $thread);
         $thread->delete();
 
         return redirect('/threads');

@@ -86,7 +86,7 @@ class ParticipateInForumTest extends TestCase
 
         $this->signIn()
             ->patch("/replies/{$reply->id}")
-            ->assertStatus(422);
+            ->assertStatus(302);
     }
 
     /** @test */
@@ -112,7 +112,26 @@ class ParticipateInForumTest extends TestCase
             'body' => 'Yahoo Customer Support',
         ]);
 
+        $this->withExceptionHandling();
+        $this->post($thread->path() . '/replies', $reply->toArray())
+            ->assertStatus(302);
+    }
+
+    /** @test */
+    function users_may_only_reply_a_maximum_of_once_per_minute()
+    {
+        $this->signIn();
+        $thread = create(Thread::class);
+
+        $reply = make(Reply::class, [
+            'body'  => 'My simple reply'
+        ]);
+
+        $this->post($thread->path() . '/replies', $reply->toArray())
+            ->assertStatus(201);
+
         $this->post($thread->path() . '/replies', $reply->toArray())
             ->assertStatus(422);
+
     }
 }

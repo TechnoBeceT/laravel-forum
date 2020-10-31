@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\SpamFree;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreThreadRequest extends FormRequest
@@ -24,8 +25,8 @@ class StoreThreadRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'         => ['required', 'string'],
-            'body'          => ['required', 'string'],
+            'title'         => ['required', 'string', new SpamFree()],
+            'body'          => ['required', 'string', new SpamFree()],
             'channel_id'    => ['required', 'exists:channels,id'],
         ];
     }

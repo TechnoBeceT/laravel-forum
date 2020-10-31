@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\SpamFree;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreReplyRequest extends FormRequest
@@ -24,7 +25,7 @@ class StoreReplyRequest extends FormRequest
     public function rules()
     {
         return [
-            'body'  => ['required', 'string'],
+            'body'  => ['required', 'string', new SpamFree()],
         ];
     }
 }

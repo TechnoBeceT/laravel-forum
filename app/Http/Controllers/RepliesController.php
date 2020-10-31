@@ -52,8 +52,11 @@ class RepliesController extends Controller
      */
     public function store(StoreReplyRequest $request, Channel $channel, Thread $thread)
     {
+        if (\Gate::denies('create', new Reply)) {
+            return response('You are posting too frequently. Please take a break. :)', 422);
+        }
+
         try {
-            $this->validateReply();
             $reply = $thread->addReply([
                 'body' => $request->body,
                 'user_id' => auth()->id(),
@@ -63,18 +66,6 @@ class RepliesController extends Controller
         }
 
         return $reply->load('owner');
-    }
-
-    /**
-     * Validate reply action before to save
-     *
-     * @param Reply|null $reply
-     * @throws \Illuminate\Auth\Access\AuthorizationException
-     */
-    protected function validateReply($reply = null)
-    {
-        if ($reply) $this->authorize('update', $reply);
-        resolve(Spam::class)->detect(request('body'));
     }
 
     /**
@@ -102,14 +93,14 @@ class RepliesController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param StoreReplyRequest $request
      * @param Reply $reply
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Reply $reply)
+    public function update(StoreReplyRequest $request, Reply $reply)
     {
         try {
-            $this->validateReply($reply);
+            $this->authorize('update', $reply);
             $reply->update(request(['body']));
         }catch (\Exception $e) {
             return response('Sorry, your reply could not be saved at this time.', 422);
@@ -127,7 +118,7 @@ class RepliesController extends Controller
      */
     public function destroy(Reply $reply)
     {
-        $this->validateReply($reply);
+        $this->authorize('update', $reply);
         $reply->delete();
 
         return response(['status' => 'Reply deleted'], 302);
