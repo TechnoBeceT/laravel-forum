@@ -103,11 +103,11 @@ return [
     */
 
     'features' => [
-        Features::registration(),
-        Features::resetPasswords(),
+        Features::canManageTwoFactorAuthentication(),
         Features::emailVerification(),
+        Features::resetPasswords(),
         Features::updateProfileInformation(),
-        Features::updatePasswords(),
+        //Features::updatePasswords(),
         Features::twoFactorAuthentication([
             'confirmPassword' => true,
         ]),

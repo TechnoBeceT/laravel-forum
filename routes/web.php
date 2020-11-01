@@ -8,6 +8,9 @@ use App\Http\Controllers\ThreadsController;
 use App\Http\Controllers\ThreadSubscriptionsController;
 use App\Http\Controllers\Api\UsersController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
+use Laravel\Fortify\Http\Controllers\RegisteredUserController;
+use App\Http\Controllers\Api\AvatarController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,9 +23,30 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/login', [AuthenticatedSessionController::class, 'create'])
+    ->middleware(['guest'])
+    ->name('login');
+
+$limiter = config('fortify.limiters.login');
+
+Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+    ->middleware(array_filter([
+        'guest',
+        $limiter ? 'throttle:'.$limiter : null,
+    ]));
+
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
+    ->name('logout');
+
 Route::get('/', function () {
     return view('dashboard');
 });
+Route::get('/register', [RegisteredUserController::class, 'create'])
+    ->middleware(['guest'])
+    ->name('register');
+
+Route::post('/register', [RegisteredUserController::class, 'store'])
+    ->middleware(['guest']);
 
 Route::resource('threads', ThreadsController::class)->except(['show', 'index', 'destroy']);
 Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
@@ -42,3 +66,4 @@ Route::get('profiles/{user}/notifications', [NotificationsController::class, 'in
 Route::delete('profiles/{user}/notifications/{notification}', [NotificationsController::class, 'destroy']);
 
 Route::get('api/users', [UsersController::class, 'index']);
+Route::post('api/users/{user}/avatar', [AvatarController::class, 'store']);

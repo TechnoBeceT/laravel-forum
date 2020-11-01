@@ -21,28 +21,28 @@ class ReadThreadsTest extends TestCase
         $this->thread = Thread::factory()->create();
     }
 
-    /** @test */    
+    /** @test */
     function a_user_can_view_all_threads()
     {
         $response = $this->get('/threads');
         $response->assertOk()->assertSee($this->thread->title);
     }
 
-    /** @test */    
+    /** @test */
     function a_user_can_read_single_thread()
     {
         $response = $this->get($this->thread->path());
         $response->assertOk()->assertSee($this->thread->title);
     }
 
-    /** @test */    
+    /** @test */
     function a_user_can_read_replies_that_are_associated_with_a_thread()
     {
         $reply = create(Reply::class, ['thread_id' => $this->thread->id]);
 
         $this->assertDatabaseHas('replies', [
-            'id' => $reply->id, 
-            'thread_id' => $reply->thread_id, 
+            'id' => $reply->id,
+            'thread_id' => $reply->thread_id,
             'body' => $reply->body
             ]);
         $this->assertEquals(1, $reply->thread->fresh()->replies_count);
@@ -86,7 +86,7 @@ class ReadThreadsTest extends TestCase
 
         $response = $this->getJson('threads?popular=1')->json();
 
-        $this->assertEquals([3,2, 0], array_column($response, 'replies_count'));
+        $this->assertEquals([3,2, 0], array_column($response['data'], 'replies_count'));
     }
 
     /** @test */
@@ -97,7 +97,7 @@ class ReadThreadsTest extends TestCase
 
         $response = $this->getJson('threads?unanswered=1')->json();
 
-        $this->assertCount(1, $response);
+        $this->assertCount(1, $response['data']);
     }
 
     /** @test */
