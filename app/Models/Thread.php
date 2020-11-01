@@ -6,6 +6,7 @@ use App\Events\ThreadHasNewReply;
 use App\Models\Traits\RecordsActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Redis;
 
 
 class Thread extends Model

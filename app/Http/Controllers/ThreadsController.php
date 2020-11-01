@@ -7,8 +7,8 @@ use App\Http\Requests\StoreReplyRequest;
 use App\Http\Requests\StoreThreadRequest;
 use App\Models\Channel;
 use App\Models\Thread;
+use App\Models\Trending;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Response;
 
 class ThreadsController extends Controller
@@ -28,15 +28,19 @@ class ThreadsController extends Controller
      *
      * @param Channel $channel
      * @param ThreadFilters $filters
+     * @param Trending $trending
      * @return \Illuminate\Contracts\View\View|\Illuminate\Database\Eloquent\Collection
      */
-    public function index(Channel $channel, ThreadFilters $filters)
+    public function index(Channel $channel, ThreadFilters $filters, Trending $trending)
     {
         $threads = $this->getThreads($filters, $channel);
 
         if (request()->wantsJson()) return $threads;
 
-        return view('threads.index', compact('threads'));
+        return view('threads.index', [
+            'threads' => $threads,
+            'trending' => $trending->get()
+        ]);
     }
 
     /**
@@ -92,13 +96,15 @@ class ThreadsController extends Controller
      *
      * @param Channel $channel
      * @param Thread $thread
+     * @param Trending $trending
      * @return \Illuminate\Contracts\View\View
      */
-    public function show(Channel $channel, Thread $thread)
+    public function show(Channel $channel, Thread $thread, Trending $trending)
     {
         if (auth()->check()) {
             auth()->user()->read($thread);
         }
+        $trending->push($thread);
         return view('threads.show', compact('thread'));
     }
 
