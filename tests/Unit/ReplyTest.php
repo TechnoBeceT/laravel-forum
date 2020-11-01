@@ -31,4 +31,23 @@ class ReplyTest extends TestCase
 
         $this->assertFalse($reply->wasJustPublished());
     }
+
+    /** @test */
+    function it_can_detect_all_mentioned_users_in_the_body()
+    {
+        $reply = create(Reply::class, [
+            'body' => '@JaneDoe wants to talk to @JohnDoe',
+        ]);
+        $this->assertEquals(['JaneDoe', 'JohnDoe'], $reply->mentionedUsers());
+    }
+
+    /** @test */
+    function it_wraps_mentioned_username_in_the_body_within_anchor_tags()
+    {
+        $reply = create(Reply::class, [
+            'body' => 'Hello @JaneDoe.',
+        ]);
+
+        $this->assertEquals('Hello <a href="/profiles/JaneDoe">@JaneDoe</a>.', $reply->body);
+    }
 }

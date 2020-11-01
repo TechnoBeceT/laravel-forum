@@ -1,7 +1,7 @@
 require('./bootstrap');
 
 Vue.component("flash", () =>
-    import ("./components/Flash/Success"));
+    import ("./components/Flash"));
 
 Vue.component("thread-view", () =>
     import ("./pages/Thread"));

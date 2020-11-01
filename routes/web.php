@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\RepliesController;
 use App\Http\Controllers\ThreadsController;
 use App\Http\Controllers\ThreadSubscriptionsController;
+use App\Http\Controllers\Api\UsersController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,7 +30,7 @@ Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->na
 Route::delete('threads/{channel}/{thread}', [ThreadsController::class, 'destroy'])->name('threads.destory');
 Route::get('threads/{channel}/{thread}/replies', [RepliesController::class, 'index'])->name('reply.index');
 Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply.store');
-Route::patch('/replies/{reply}', [RepliesController::class, 'update'])->name('reply.destroy');
+Route::patch('/replies/{reply}', [RepliesController::class, 'update'])->name('reply.update');
 Route::delete('/replies/{reply}', [RepliesController::class, 'destroy'])->name('reply.destroy');
 Route::post('replies/{reply}/favorites', [FavoritesController::class, 'store'])->name('reply.favorite');
 Route::delete('replies/{reply}/favorites', [FavoritesController::class, 'destroy'])->name('reply.unfavorite');
@@ -39,3 +40,5 @@ Route::delete('/threads/{channel}/{thread}/subscriptions', [ThreadSubscriptionsC
 Route::get('profiles/{user}', [ProfilesController::class, 'show'])->name('profile');
 Route::get('profiles/{user}/notifications', [NotificationsController::class, 'index']);
 Route::delete('profiles/{user}/notifications/{notification}', [NotificationsController::class, 'destroy']);
+
+Route::get('api/users', [UsersController::class, 'index']);

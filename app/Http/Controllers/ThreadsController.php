@@ -14,7 +14,7 @@ use Illuminate\Http\Response;
 class ThreadsController extends Controller
 {
     /**
-     * ThreadsController constructor.
+     * Create a new ThreadsController instance.
      *
      */
     public function __construct()
@@ -60,7 +60,7 @@ class ThreadsController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return Application
+     * @return \Illuminate\Contracts\View\View
      */
     public function create()
     {

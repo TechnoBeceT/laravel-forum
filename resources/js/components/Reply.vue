@@ -19,30 +19,31 @@
             <div class="mt-4 text-center">
                 <div v-if="editing">
                     <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-                        <div class="mb-4">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="body">
-                                Edit Reply
-                            </label>
-                            <textarea
-                                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                                v-model="body" name="body" id="body" rows=5 autofocus></textarea>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <button
-                                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                                @click="update">
-                                Save
-                            </button>
-                            <button
-                                class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                                @click="cancelEdit">
-                                Cancel
-                            </button>
-                        </div>
+                        <form @submit="update">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2" for="body">
+                                    Edit Reply
+                                </label>
+                                <textarea
+                                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                    v-model="body" name="body" id="body" rows=5 autofocus required></textarea>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <button
+                                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+                                    Save
+                                </button>
+                                <button
+                                    class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                                    @click="cancelEdit" type="button">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div v-else>
-                    <p class="pt-5" v-text="body"></p>
+                    <p class="pt-5" v-html="body"></p>
                 </div>
             </div>
             <!-- Can Update Reply -->

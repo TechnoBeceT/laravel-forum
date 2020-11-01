@@ -7,6 +7,8 @@ use App\Http\Requests\UpdateReplyRequest;
 use App\Models\Channel;
 use App\Models\Reply;
 use App\Models\Thread;
+use App\Models\User;
+use App\Notifications\YouWereMentioned;
 
 class RepliesController extends Controller
 {

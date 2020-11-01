@@ -23,7 +23,9 @@
         "vue-template-compiler": "^2.6.12"
     },
     "dependencies": {
+        "at.js": "^1.5.4",
         "jquery": "^3.5.1",
+        "jquery.caret": "^0.3.1",
         "moment": "^2.29.1"
     }
 }

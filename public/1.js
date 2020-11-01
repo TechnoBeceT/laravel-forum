@@ -62,6 +62,10 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var at_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! at.js */ "./node_modules/at.js/dist/js/jquery.atwho.js");
+/* harmony import */ var at_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(at_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var jquery_caret__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! jquery.caret */ "./node_modules/jquery.caret/dist/jquery.caret.js");
+/* harmony import */ var jquery_caret__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(jquery_caret__WEBPACK_IMPORTED_MODULE_1__);
 //
 //
 //
@@ -90,6 +94,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -100,6 +106,21 @@ __webpack_require__.r(__webpack_exports__);
     signedIn: function signedIn() {
       return window.App.signedIn;
     }
+  },
+  mounted: function mounted() {
+    $('#body').atwho({
+      at: "@",
+      delay: 750,
+      callbacks: {
+        remoteFilter: function remoteFilter(query, callback) {
+          $.getJSON("/api/users", {
+            username: query
+          }, function (usernames) {
+            callback(usernames);
+          });
+        }
+      }
+    });
   },
   methods: {
     addReply: function addReply() {
@@ -199,6 +220,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Favorite__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Favorite */ "./resources/js/components/Favorite.vue");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+//
 //
 //
 //
@@ -987,90 +1009,94 @@ var render = function() {
                       "bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
                   },
                   [
-                    _c("div", { staticClass: "mb-4" }, [
-                      _c(
-                        "label",
-                        {
-                          staticClass:
-                            "block text-gray-700 text-sm font-bold mb-2",
-                          attrs: { for: "body" }
-                        },
-                        [
-                          _vm._v(
-                            "\n                            Edit Reply\n                        "
-                          )
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c("textarea", {
-                        directives: [
-                          {
-                            name: "model",
-                            rawName: "v-model",
-                            value: _vm.body,
-                            expression: "body"
-                          }
-                        ],
-                        staticClass:
-                          "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline",
-                        attrs: {
-                          name: "body",
-                          id: "body",
-                          rows: "5",
-                          autofocus: ""
-                        },
-                        domProps: { value: _vm.body },
-                        on: {
-                          input: function($event) {
-                            if ($event.target.composing) {
-                              return
-                            }
-                            _vm.body = $event.target.value
-                          }
-                        }
-                      })
-                    ]),
-                    _vm._v(" "),
-                    _c(
-                      "div",
-                      { staticClass: "flex items-center justify-between" },
-                      [
+                    _c("form", { on: { submit: _vm.update } }, [
+                      _c("div", { staticClass: "mb-4" }, [
                         _c(
-                          "button",
+                          "label",
                           {
                             staticClass:
-                              "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline",
-                            on: { click: _vm.update }
+                              "block text-gray-700 text-sm font-bold mb-2",
+                            attrs: { for: "body" }
                           },
                           [
                             _vm._v(
-                              "\n                            Save\n                        "
+                              "\n                                Edit Reply\n                            "
                             )
                           ]
                         ),
                         _vm._v(" "),
-                        _c(
-                          "button",
-                          {
-                            staticClass:
-                              "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline",
-                            on: { click: _vm.cancelEdit }
+                        _c("textarea", {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.body,
+                              expression: "body"
+                            }
+                          ],
+                          staticClass:
+                            "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline",
+                          attrs: {
+                            name: "body",
+                            id: "body",
+                            rows: "5",
+                            autofocus: "",
+                            required: ""
                           },
-                          [
-                            _vm._v(
-                              "\n                            Cancel\n                        "
-                            )
-                          ]
-                        )
-                      ]
-                    )
+                          domProps: { value: _vm.body },
+                          on: {
+                            input: function($event) {
+                              if ($event.target.composing) {
+                                return
+                              }
+                              _vm.body = $event.target.value
+                            }
+                          }
+                        })
+                      ]),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        { staticClass: "flex items-center justify-between" },
+                        [
+                          _c(
+                            "button",
+                            {
+                              staticClass:
+                                "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline",
+                              attrs: { type: "submit" }
+                            },
+                            [
+                              _vm._v(
+                                "\n                                Save\n                            "
+                              )
+                            ]
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "button",
+                            {
+                              staticClass:
+                                "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline",
+                              attrs: { type: "button" },
+                              on: { click: _vm.cancelEdit }
+                            },
+                            [
+                              _vm._v(
+                                "\n                                Cancel\n                            "
+                              )
+                            ]
+                          )
+                        ]
+                      )
+                    ])
                   ]
                 )
               ])
             : _c("div", [
                 _c("p", {
                   staticClass: "pt-5",
-                  domProps: { textContent: _vm._s(_vm.body) }
+                  domProps: { innerHTML: _vm._s(_vm.body) }
                 })
               ])
         ]),
