@@ -102,11 +102,6 @@ __webpack_require__.r(__webpack_exports__);
       body: ''
     };
   },
-  computed: {
-    signedIn: function signedIn() {
-      return window.App.signedIn;
-    }
-  },
   mounted: function mounted() {
     $('#body').atwho({
       at: "@",
@@ -293,6 +288,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -304,23 +306,22 @@ __webpack_require__.r(__webpack_exports__);
     return {
       editing: false,
       id: this.data.id,
-      body: this.data.body
+      body: this.data.body,
+      isBest: this.data.isBest,
+      reply: this.data
     };
   },
   computed: {
     ago: function ago() {
       return moment__WEBPACK_IMPORTED_MODULE_1___default()(this.data.created_at).fromNow();
-    },
-    signedIn: function signedIn() {
-      return window.App.signedIn;
-    },
-    canUpdate: function canUpdate() {
-      var _this = this;
-
-      return this.authorize(function (user) {
-        return _this.data.user_id == user.id;
-      });
     }
+  },
+  created: function created() {
+    var _this = this;
+
+    window.events.$on('best-reply-selected', function (id) {
+      _this.isBest = id === _this.id;
+    });
   },
   methods: {
     editReply: function editReply() {
@@ -354,6 +355,17 @@ __webpack_require__.r(__webpack_exports__);
     destroy: function destroy() {
       axios["delete"]('/replies/' + this.data.id);
       this.$emit('deleted', this.data.id);
+    },
+    markBestReply: function markBestReply() {
+      var _this3 = this;
+
+      axios.post('/replies/' + this.data.id + '/best').then(function (_ref2) {
+        var data = _ref2.data;
+        window.events.$emit('best-reply-selected', _this3.data.id);
+        flash('This reply marked as best reply.');
+      })["catch"](function (error) {
+        flash(error.response.data, 'error');
+      });
     }
   }
 });
@@ -954,6 +966,7 @@ var render = function() {
       "div",
       {
         staticClass: "flex flex-col p-2",
+        class: _vm.isBest ? "bg-green-200" : "bg-white",
         attrs: {
           id: "post-" + _vm.id,
           "data-postid": _vm.id,
@@ -1101,33 +1114,51 @@ var render = function() {
               ])
         ]),
         _vm._v(" "),
-        _vm.canUpdate
-          ? _c("div", { staticClass: "flex" }, [
-              _c("div", { staticClass: "w-1/2 text-left" }, [
+        _c("div", { staticClass: "flex" }, [
+          _vm.authorize("updateReply", _vm.reply)
+            ? _c("div", { staticClass: "flex w-1/2" }, [
                 _c(
                   "button",
                   {
                     staticClass:
-                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
+                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                transition ease-in-out duration-150",
                     on: { click: _vm.editReply }
                   },
                   [_vm._v("\n                    Edit\n                ")]
-                )
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "w-1/2 text-right" }, [
+                ),
+                _vm._v(" "),
                 _c(
                   "button",
                   {
                     staticClass:
-                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
+                      "inline-flex items-center px-1 py-1 bg-red-600 border border-transparent rounded-md font-normal\n                text-xs text-white uppercase tracking-widest hover:bg-red-700 active:bg-red-900\n                focus:outline-none focus:border-red-900 focus:shadow-outline-red disabled:opacity-25\n                transition ease-in-out duration-150 ml-2",
                     on: { click: _vm.destroy }
                   },
                   [_vm._v("\n                    DELETE\n                ")]
                 )
               ])
-            ])
-          : _vm._e()
+            : _vm._e(),
+          _vm._v(" "),
+          _c("div", { staticClass: "w-1/2 text-right" }, [
+            _c(
+              "button",
+              {
+                directives: [
+                  {
+                    name: "show",
+                    rawName: "v-show",
+                    value: !_vm.isBest,
+                    expression: "! isBest"
+                  }
+                ],
+                staticClass:
+                  "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
+                on: { click: _vm.markBestReply }
+              },
+              [_vm._v("\n                    Best Reply\n                ")]
+            )
+          ])
+        ])
       ]
     ),
     _vm._v(" "),

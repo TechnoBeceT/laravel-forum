@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div :id="'post-'+id" :data-postid="id" :data-userid="data.user_id" class="flex flex-col p-2">
+        <div :id="'post-'+id" :data-postid="id" :data-userid="data.user_id" class="flex flex-col p-2" :class="isBest ? 'bg-green-200' : 'bg-white' ">
             <div class="flex items-center">
                 <div class="w-8">
                     <img class="h-8 w-8 rounded-full object-cover" :src="data.owner.profile_photo_url"
@@ -47,14 +47,21 @@
                 </div>
             </div>
             <!-- Can Update Reply -->
-            <div v-if="canUpdate" class="flex">
-                <div class="w-1/2 text-left">
+            <div class="flex">
+                <div v-if="authorize('updateReply', reply)" class="flex w-1/2">
                     <button
                         class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
-                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
-                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
-                        transition ease-in-out duration-150" @click="editReply">
+                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
+                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
+                    transition ease-in-out duration-150" @click="editReply">
                         Edit
+                    </button>
+                    <button
+                        class="inline-flex items-center px-1 py-1 bg-red-600 border border-transparent rounded-md font-normal
+                    text-xs text-white uppercase tracking-widest hover:bg-red-700 active:bg-red-900
+                    focus:outline-none focus:border-red-900 focus:shadow-outline-red disabled:opacity-25
+                    transition ease-in-out duration-150 ml-2" @click="destroy">
+                        DELETE
                     </button>
                 </div>
                 <div class="w-1/2 text-right">
@@ -62,8 +69,8 @@
                         class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
                         text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
                         focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
-                        transition ease-in-out duration-150" @click="destroy">
-                        DELETE
+                        transition ease-in-out duration-150" @click="markBestReply" v-show="! isBest">
+                        Best Reply
                     </button>
                 </div>
             </div>
@@ -85,6 +92,8 @@ export default {
             editing: false,
             id: this.data.id,
             body: this.data.body,
+            isBest: this.data.isBest,
+            reply: this.data,
         }
     },
 
@@ -92,14 +101,12 @@ export default {
         ago() {
             return moment(this.data.created_at).fromNow();
         },
+    },
 
-        signedIn() {
-            return window.App.signedIn;
-        },
-
-        canUpdate() {
-            return this.authorize(user => this.data.user_id == user.id);
-        }
+    created() {
+        window.events.$on('best-reply-selected', id => {
+            this.isBest = (id === this.id);
+        });
     },
 
     methods: {
@@ -133,6 +140,15 @@ export default {
         destroy() {
             axios.delete('/replies/' + this.data.id);
             this.$emit('deleted', this.data.id);
+        },
+        markBestReply() {
+            axios.post('/replies/' + this.data.id + '/best')
+                .then(({data}) => {
+                    window.events.$emit('best-reply-selected', this.data.id);
+                    flash('This reply marked as best reply.');
+                }).catch(error => {
+                    flash(error.response.data, 'error');
+                });
         }
     }
 }

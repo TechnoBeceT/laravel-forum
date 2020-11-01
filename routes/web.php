@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\Api\AvatarController;
+use App\Http\Controllers\BestRepliesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +57,7 @@ Route::get('threads/{channel}/{thread}/replies', [RepliesController::class, 'ind
 Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply.store');
 Route::patch('/replies/{reply}', [RepliesController::class, 'update'])->name('reply.update');
 Route::delete('/replies/{reply}', [RepliesController::class, 'destroy'])->name('reply.destroy');
+Route::post('/replies/{reply}/best', [BestRepliesController::class, 'store'])->name('best-replies.store');
 Route::post('replies/{reply}/favorites', [FavoritesController::class, 'store'])->name('reply.favorite');
 Route::delete('replies/{reply}/favorites', [FavoritesController::class, 'destroy'])->name('reply.unfavorite');
 Route::post('/threads/{channel}/{thread}/subscriptions', [ThreadSubscriptionsController::class, 'store']);
