@@ -10,6 +10,7 @@ use App\Models\Thread;
 use App\Models\Trending;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 
 class ThreadsController extends Controller
 {
@@ -85,6 +86,7 @@ class ThreadsController extends Controller
             'channel_id' => request('channel_id'),
             'title' => request('title'),
             'body' => request('body'),
+            'slug' => request('title'),
         ]);
 
         return redirect($thread->path())
@@ -105,7 +107,7 @@ class ThreadsController extends Controller
             auth()->user()->read($thread);
         }
         $trending->push($thread);
-        $thread->recordVisit();
+        $thread->visits()->record();
         return view('threads.show', compact('thread'));
     }
 

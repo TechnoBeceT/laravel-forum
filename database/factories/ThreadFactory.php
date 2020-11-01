@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Channel;
 use App\Models\Thread;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ThreadFactory extends Factory
@@ -23,6 +24,7 @@ class ThreadFactory extends Factory
      */
     public function definition()
     {
+        $title = $this->faker->sentence;
         return [
             'user_id'       => function () {
                 return User::factory()->create()->id;
@@ -30,8 +32,9 @@ class ThreadFactory extends Factory
             'channel_id'    => function () {
                 return Channel::factory()->create()->id;
             },
-            'title'         => $this->faker->sentence,
-            'body'          => $this->faker->paragraph
+            'title'         => $title,
+            'body'          => $this->faker->paragraph,
+            'slug'          => Str::slug($title)
         ];
     }
 }

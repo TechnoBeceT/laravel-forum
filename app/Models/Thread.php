@@ -4,15 +4,15 @@ namespace App\Models;
 
 use App\Events\ThreadHasNewReply;
 use App\Models\Traits\RecordsActivity;
-use App\Models\Traits\RecordsVisits;
+use App\Visits;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Redis;
+use Illuminate\Support\Str;
 
 
 class Thread extends Model
 {
-    use HasFactory, RecordsActivity, RecordsVisits;
+    use HasFactory, RecordsActivity;
 
     /**
      * Don't auto-apply mass assigment protection.
@@ -56,7 +56,7 @@ class Thread extends Model
      */
     public function path()
     {
-        return "/threads/{$this->channel->slug}/{$this->id}";
+        return "/threads/{$this->channel->slug}/{$this->slug}";
     }
 
     /**
@@ -128,5 +128,32 @@ class Thread extends Model
     {
         $key = $user->visitedThreadCacheKey($this);
         return $this->updated_at > cache($key);
+    }
+
+    public function visits()
+    {
+        return new Visits($this);
+    }
+
+    /**
+     * Get the route key for the model.
+     *
+     * @return string
+     */
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
+    public function setSlugAttribute($value)
+    {
+        $slug = Str::slug($value);
+        $original = $slug;
+        $count = 2;
+
+        while (static::whereSlug($slug)->exists()) {
+            $slug = "{$original}-" . $count++;
+        }
+        $this->attributes['slug'] = $slug;
     }
 }

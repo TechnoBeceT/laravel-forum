@@ -24,12 +24,12 @@ class CreateThreadsTest extends TestCase
         $this->post('/threads')
             ->assertRedirect('/login');
     }
-    
+
     /** @test */
     function an_authenticated_user_can_create_new_forum_threads ()
     {
         $this->signIn();
-        
+
         $thread = make(Thread::class);
         $response = $this->post('/threads', $thread->toArray());
 
@@ -57,9 +57,38 @@ class CreateThreadsTest extends TestCase
     function a_thread_requires_a_valid_channel()
     {
         Channel::factory()->count(2)->create();
-        
+
         $this->publishThread(['channel_id' => 999])
             ->assertSessionHasErrors('channel_id');
+    }
+
+    /** @test */
+    function a_thread_requires_a_unique_slug()
+    {
+        $this->signIn();
+        $thread = create(Thread::class, ['title' => 'Foo Title', 'slug' => 'foo-title']);
+
+        $this->assertEquals($thread->fresh()->slug, 'foo-title');
+
+        $this->post('/threads', $thread->toArray());
+
+        $this->assertTrue(Thread::whereSlug('foo-title-2')->exists());
+
+        $this->post('/threads', $thread->toArray());
+
+        $this->assertTrue(Thread::whereSlug('foo-title-3')->exists());
+    }
+
+    /** @test */
+    function a_thread_with_a_title_ends_in_a_number_should_generate_the_proper_slug()
+    {
+        $this->signIn();
+
+        $thread = create(Thread::class, ['title' => 'Foo Title 24', 'slug' => 'foo-title-24']);
+        $this->assertEquals($thread->fresh()->slug, 'foo-title-24');
+
+        $this->post('/threads', $thread->toArray());
+        $this->assertTrue(Thread::whereSlug('foo-title-24-2')->exists());
     }
 
     /** @test */
@@ -89,7 +118,7 @@ class CreateThreadsTest extends TestCase
 
         $this->assertDatabaseMissing('threads', ['id' => $thread->id]);
         $this->assertDatabaseMissing('replies', ['id' => $reply->id]);
-        
+
         $this->assertEquals(0, Activity::count());
     }
 

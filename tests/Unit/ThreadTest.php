@@ -26,11 +26,9 @@ class ThreadTest extends TestCase
     }
 
     /** @test */
-    function a_thread_can_make_a_string_path()
+    function a_thread_has_a_path()
     {
-        $thread = create(Thread::class);
-
-        $this->assertEquals("/threads/{$thread->channel->slug}/{$thread->id}", $thread->path());
+        $this->assertEquals("/threads/{$this->thread->channel->slug}/{$this->thread->slug}", $this->thread->path());
     }
 
     /** @test */
@@ -122,13 +120,13 @@ class ThreadTest extends TestCase
     /** @test */
     function a_thread_records_each_visit()
     {
-        $this->thread->resetVisits();
-        $this->assertSame(0, $this->thread->visits());
+        $this->thread->visits()->reset();
+        $this->assertSame(0, $this->thread->visits()->count());
 
-        $this->thread->recordVisit();
-        $this->assertEquals(1, $this->thread->visits());
-
-        $this->thread->recordVisit();
-        $this->assertEquals(2, $this->thread->visits());
+        $this->thread->visits()->record();
+        $this->assertEquals(1, $this->thread->visits()->count());
+//
+//        $this->thread->recordVisit();
+//        $this->assertEquals(2, $this->thread->visits());
     }
 }

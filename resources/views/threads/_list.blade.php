@@ -18,7 +18,7 @@
                         @endif
                     </div>
                     <div class="w-1/3 text-right">
-                        <div class="text-sm text-gray-600">{{ $thread->visits() }} visitors</div>
+                        <div class="text-sm text-gray-600">{{ $thread->visits()->count() }} visitors</div>
                         <div class="text-sm text-gray-600">{{ $thread->replies_count }} replies</div>
                     </div>
                 </div>
