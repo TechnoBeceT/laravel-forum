@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Events\ThreadHasNewReply;
 use App\Models\Traits\RecordsActivity;
+use App\Models\Traits\RecordsVisits;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Redis;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Redis;
 
 class Thread extends Model
 {
-    use HasFactory, RecordsActivity;
+    use HasFactory, RecordsActivity, RecordsVisits;
 
     /**
      * Don't auto-apply mass assigment protection.

@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Notifications\ThreadWasUpdated;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Redis;
 use Tests\TestCase;
 
 class ThreadTest extends TestCase
@@ -116,5 +117,18 @@ class ThreadTest extends TestCase
 
             $this->assertFalse($this->thread->fresh()->hasUpdatesFor($user));
         });
+    }
+
+    /** @test */
+    function a_thread_records_each_visit()
+    {
+        $this->thread->resetVisits();
+        $this->assertSame(0, $this->thread->visits());
+
+        $this->thread->recordVisit();
+        $this->assertEquals(1, $this->thread->visits());
+
+        $this->thread->recordVisit();
+        $this->assertEquals(2, $this->thread->visits());
     }
 }

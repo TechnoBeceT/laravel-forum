@@ -20,13 +20,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="05f79051-6f50-4b9d-9664-5bc33a20cc8a" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/laravel-forum.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/laravel-forum.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/Http/Controllers/ThreadsController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/ThreadsController.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/Models/Thread.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Models/Thread.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/threads/_list.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/threads/_list.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/threads/show.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/threads/show.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Unit/ThreadTest.php" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Unit/ThreadTest.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -256,7 +255,7 @@
       <workItem from="1604244496951" duration="389000" />
       <workItem from="1604244934998" duration="126000" />
       <workItem from="1604246190121" duration="11000" />
-      <workItem from="1604246245738" duration="5430000" />
+      <workItem from="1604246245738" duration="6705000" />
     </task>
     <servers />
   </component>
@@ -304,10 +303,10 @@
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
     <state x="668" y="28" key="#com.intellij.refactoring.rename.AutomaticRenamingDialog/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604175757124" />
-    <state x="694" y="314" width="532" height="486" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog" timestamp="1604251440175">
+    <state x="694" y="314" width="532" height="486" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog" timestamp="1604254317720">
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
-    <state x="694" y="314" width="532" height="486" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604251440175" />
+    <state x="694" y="314" width="532" height="486" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604254317720" />
     <state x="744" y="486" key="#com.jetbrains.php.lang.intentions.PhpImportClassDialog#" timestamp="1604145901788">
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
@@ -336,10 +335,10 @@
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
     <state x="682" y="263" key="NewPhpClassDialog/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604175881275" />
-    <state x="781" y="478" key="NewPhpFileDialog" timestamp="1604249616967">
+    <state x="781" y="478" key="NewPhpFileDialog" timestamp="1604254287930">
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
-    <state x="781" y="478" key="NewPhpFileDialog/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604249616967" />
+    <state x="781" y="478" key="NewPhpFileDialog/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604254287930" />
     <state x="669" y="142" width="992" height="732" key="SettingsEditor" timestamp="1604243717986">
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
@@ -360,9 +359,9 @@
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
     <state x="620" y="255" key="run.anything.popup/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604224967375" />
-    <state x="623" y="273" width="672" height="678" key="search.everywhere.popup" timestamp="1604251300327">
+    <state x="623" y="273" width="672" height="678" key="search.everywhere.popup" timestamp="1604254728430">
       <screen x="0" y="28" width="1920" height="1052" />
     </state>
-    <state x="623" y="273" width="672" height="678" key="search.everywhere.popup/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604251300327" />
+    <state x="623" y="273" width="672" height="678" key="search.everywhere.popup/0.28.1920.1052/1920.0.1920.1080@0.28.1920.1052" timestamp="1604254728430" />
   </component>
 </project>
