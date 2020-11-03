@@ -14,6 +14,11 @@ Vue.prototype.authorize = function(...params) {
 }
 
 Vue.prototype.signedIn = window.App.signedIn;
+Vue.prototype.admin = function() {
+    if(! window.App.signedIn) return false;
+
+    return window.App.user.is_admin;
+}
 
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests

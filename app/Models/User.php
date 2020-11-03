@@ -27,7 +27,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'username',
         'email',
         'password',
-        'profile_photo_path'
+        'profile_photo_path',
+        'is_admin'
     ];
 
     /**
@@ -91,6 +92,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function read($thread)
     {
         cache()->forever(auth()->user()->visitedThreadCacheKey($thread), Carbon::now());
+    }
+
+    public function isAdmin()
+    {
+        return $this->is_admin;
     }
 
     public function visitedThreadCacheKey($thread)

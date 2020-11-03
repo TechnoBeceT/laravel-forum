@@ -42628,8 +42628,12 @@ var app = new Vue({
 
 var user = window.App.user;
 module.exports = {
-  updateReply: function updateReply(reply) {
-    return reply.user_id == user.id;
+  owns: function owns(model) {
+    var prop = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'user_id';
+    return model[prop] === user.id;
+  },
+  isAdmin: function isAdmin() {
+    return user.is_admin;
   }
 };
 
@@ -42662,11 +42666,17 @@ Vue.prototype.authorize = function () {
 };
 
 Vue.prototype.signedIn = window.App.signedIn;
+
+Vue.prototype.admin = function () {
+  if (!window.App.signedIn) return false;
+  return window.App.user.is_admin;
+};
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests
  * to our Laravel back-end. This library automatically handles sending the
  * CSRF token as a header based on the value of the "XSRF" token cookie.
  */
+
 
 window.axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 window.$ = window.jQuery = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");

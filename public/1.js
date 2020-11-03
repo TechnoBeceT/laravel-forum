@@ -163,6 +163,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 
@@ -416,15 +417,33 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['initialRepliesCount'],
+  props: ['thread'],
   components: {
     Replies: _components_Replies__WEBPACK_IMPORTED_MODULE_0__["default"],
     SubscribeButton: _components_SubscribeButton__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
-      repliesCount: this.initialRepliesCount
+      data: this.thread
     };
+  },
+  computed: {
+    classes: function classes() {
+      return this.active ? ['inline-flex', 'items-center', 'px-1', 'py-1', 'bg-gray-600', 'text-white', 'border', 'border-transparent', 'rounded-md', 'uppercase', 'font-normal', 'text-xs', 'text-white', 'tracking-widest', 'hover:bg-gray-700', 'active:bg-gray-900', 'focus:outline-none', 'focus:border-gray-900', 'focus:shadow-outline-gray', 'disabled:opacity-25', 'transition', 'ease-in-out', 'duration-150'] : ['inline-flex', 'items-center', 'px-1', 'py-1', 'bg-orange-600', 'text-white', 'border', 'border-transparent', 'rounded-md', 'uppercase', 'font-normal', 'text-xs', 'text-white', 'tracking-widest', 'hover:bg-orange-700', 'active:bg-orange-900', 'focus:outline-none', 'focus:border-orange-900', 'focus:shadow-outline-orange', 'disabled:opacity-25', 'transition', 'ease-in-out', 'duration-150'];
+    }
+  },
+  methods: {
+    toggleLock: function toggleLock() {
+      var _this = this;
+
+      axios[this.data.locked ? 'delete' : 'post']('/locked-threads/' + this.data.slug).then(function (_ref) {
+        var data = _ref.data;
+        _this.data.locked = !_this.data.locked;
+        flash(data);
+      })["catch"](function (error) {
+        flash(error.response.data, 'error');
+      });
+    }
   }
 });
 
@@ -934,7 +953,11 @@ var render = function() {
         on: { changed: _vm.fetch }
       }),
       _vm._v(" "),
-      _c("new-reply", { on: { created: _vm.add } })
+      _vm.$parent.data.locked
+        ? _c("p", { staticClass: "text-center items-center" }, [
+            _vm._v(" This thread has been locked. No more replies are allowed.")
+          ])
+        : _c("new-reply", { on: { created: _vm.add } })
     ],
     1
   )
@@ -1115,7 +1138,7 @@ var render = function() {
         ]),
         _vm._v(" "),
         _c("div", { staticClass: "flex" }, [
-          _vm.authorize("updateReply", _vm.reply)
+          _vm.authorize("owns", _vm.reply)
             ? _c("div", { staticClass: "flex w-1/2" }, [
                 _c(
                   "button",
@@ -1140,23 +1163,17 @@ var render = function() {
             : _vm._e(),
           _vm._v(" "),
           _c("div", { staticClass: "w-1/2 text-right" }, [
-            _c(
-              "button",
-              {
-                directives: [
+            _vm.authorize("owns", _vm.reply.thread)
+              ? _c(
+                  "button",
                   {
-                    name: "show",
-                    rawName: "v-show",
-                    value: !_vm.isBest,
-                    expression: "! isBest"
-                  }
-                ],
-                staticClass:
-                  "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
-                on: { click: _vm.markBestReply }
-              },
-              [_vm._v("\n                    Best Reply\n                ")]
-            )
+                    staticClass:
+                      "inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal\n                    text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900\n                    focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25\n                    transition ease-in-out duration-150",
+                    on: { click: _vm.markBestReply }
+                  },
+                  [_vm._v("\n                    Best Reply\n                ")]
+                )
+              : _vm._e()
           ])
         ])
       ]

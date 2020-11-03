@@ -38,4 +38,16 @@ class BestReplyTest extends TestCase
         $this->postJson(route('best-replies.store', [$replies[1]->id]))->assertStatus(403);
         $this->assertFalse($replies[1]->fresh()->isBest());
     }
+
+    /** @test */
+    function if_a_best_thread_is_deleted_then_the_thread_is_properly_updated_to_reflect_that()
+    {
+        $this->signIn();
+        $reply = create(Reply::class, ['user_id' => auth()->id()]);
+        $reply->thread->markBestReply($reply);
+        $this->assertEquals($reply->id, $reply->thread->fresh()->best_reply_id);
+        $this->deleteJson(route('reply.destroy', $reply));
+
+        $this->assertNull($reply->thread->fresh()->best_reply_id);
+    }
 }

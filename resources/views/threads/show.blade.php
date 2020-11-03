@@ -1,5 +1,5 @@
 <x-app-layout>
-    <thread-view initial-replies-count="{{ $thread->replies_count }}" inline-template>
+    <thread-view :thread="{{ $thread }}" inline-template>
         <div>
             <x-slot name="header">
             </x-slot>
@@ -18,16 +18,20 @@
                                 <svg class="stroke-current text-purple-500 inline-block h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
                                 </svg>
-                                <span v-text="'Total Replies: '+repliesCount" class="text-sm text-gray-600"></span>
+                                <span class="text-sm text-gray-600"> Total Replies: {{ $thread->replies_count }}</span>
                             </div>
                         </div>
-                        <div class="w-1/2 text-center py-2">
+                        <div class="w-1/3 text-center py-2">
                             <h2 class="font-semibold text-xl text-gray-800 leading-tight inline-block align-text-bottom">
                                 {{$thread->title}}
                             </h2>
                         </div>
-                        <div class="w-1/3 mr-6 text-right py-2 inline-block align-middle">
-                            <subscribe-button :active="{{ $thread->isSubscribedTo ? 'true' : 'false' }}"></subscribe-button>
+                        <div class="w-1/3 mr-6 text-right">
+                            <div class="flex right-0 float-right flex-col">
+                                <subscribe-button :active="{{ $thread->isSubscribedTo ? 'true' : 'false' }}" v-if="signedIn"></subscribe-button>
+                                <button type="submit" class="mt-1" :class="classes" v-if="authorize('isAdmin')" @click="toggleLock()" v-text="data.locked ? 'Unlock' : 'Lock'">
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

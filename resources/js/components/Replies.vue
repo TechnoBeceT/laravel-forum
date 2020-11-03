@@ -8,7 +8,8 @@
             </div>
         </div>
         <paginator :dataSet="dataSet" @changed="fetch"></paginator>
-        <new-reply @created="add"></new-reply>
+        <p v-if="$parent.data.locked" class="text-center items-center"> This thread has been locked. No more replies are allowed.</p>
+        <new-reply @created="add" v-else></new-reply>
     </div>
 </template>
 <script>
@@ -18,7 +19,7 @@
 
     export default {
         components: { Reply, NewReply },
-        
+
         mixins: [collection],
 
         data() {

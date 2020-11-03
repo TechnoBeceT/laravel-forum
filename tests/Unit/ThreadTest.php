@@ -125,8 +125,13 @@ class ThreadTest extends TestCase
 
         $this->thread->visits()->record();
         $this->assertEquals(1, $this->thread->visits()->count());
-//
-//        $this->thread->recordVisit();
-//        $this->assertEquals(2, $this->thread->visits());
+    }
+
+    /** @test */
+    function a_thread_may_be_locked()
+    {
+        $this->assertFalse($this->thread->locked);
+        $this->thread->update(['locked' => true]);
+        $this->assertTrue(!!$this->thread->locked);
     }
 }

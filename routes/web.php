@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\FavoritesController;
+use App\Http\Controllers\LockedThreadsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\RepliesController;
@@ -52,6 +53,9 @@ Route::post('/register', [RegisteredUserController::class, 'store'])
 Route::resource('threads', ThreadsController::class)->except(['show', 'index', 'destroy']);
 Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
 Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->name('threads.show');
+//Route::patch('threads/{channel}/{thread}', [ThreadsController::class, 'update'])->name('threads.update');
+Route::post('locked-threads/{thread}', [LockedThreadsController::class, 'store'])->name('locked-threads.store');
+Route::delete('locked-threads/{thread}', [LockedThreadsController::class, 'destroy'])->name('locked-threads.destroy');
 Route::delete('threads/{channel}/{thread}', [ThreadsController::class, 'destroy'])->name('threads.destory');
 Route::get('threads/{channel}/{thread}/replies', [RepliesController::class, 'index'])->name('reply.index');
 Route::post('threads/{channel}/{thread}/replies', [RepliesController::class, 'store'])->name('reply.store');

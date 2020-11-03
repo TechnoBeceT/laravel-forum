@@ -34,7 +34,8 @@ class ThreadFactory extends Factory
             },
             'title'         => $title,
             'body'          => $this->faker->paragraph,
-            'slug'          => Str::slug($title)
+            'slug'          => Str::slug($title),
+            'locked'        => false,
         ];
     }
 }

@@ -81,6 +81,9 @@ class Thread extends Model
 
     public function addReply($reply)
     {
+        if($this->locked) {
+            abort(422, 'Thread is locked');
+        }
         $reply = $this->replies()->create($reply);
         event(new ThreadHasNewReply($this, $reply));
         return $reply;

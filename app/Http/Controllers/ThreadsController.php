@@ -10,6 +10,7 @@ use App\Models\Thread;
 use App\Models\Trending;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Str;
 
 class ThreadsController extends Controller
@@ -129,7 +130,7 @@ class ThreadsController extends Controller
      * @param Thread $thread
      * @return void
      */
-    public function update(StoreReplyRequest $request, Thread $thread)
+    public function update(Channel $channel, Thread $thread)
     {
         //
     }

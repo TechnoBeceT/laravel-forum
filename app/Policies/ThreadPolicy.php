@@ -98,4 +98,9 @@ class ThreadPolicy
     {
         //
     }
+
+    public function lock(User $user, Thread $thread)
+    {
+        return $user->isAdmin();
+    }
 }

@@ -43,7 +43,7 @@
                                 {{ $header }}
                             </div>
                             <div class="w-1/2">
-                                <user-notifications></user-notifications>
+                                <user-notifications v-if="signedIn"></user-notifications>
                             </div>
                         </div>
 
