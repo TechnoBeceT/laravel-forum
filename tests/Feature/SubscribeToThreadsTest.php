@@ -3,12 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Thread;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SubscribeToThreadsTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     public function setUp(): void
     {
@@ -31,7 +31,7 @@ class SubscribeToThreadsTest extends TestCase
     function user_can_unsubscribe_from_threads()
     {
         $this->signIn();
-        
+
         $this->thread->subscribe();
         $this->assertCount(1, $this->thread->fresh()->subscriptions);
 

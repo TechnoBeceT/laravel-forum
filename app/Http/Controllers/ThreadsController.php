@@ -3,15 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Filters\ThreadFilters;
-use App\Http\Requests\StoreReplyRequest;
 use App\Http\Requests\StoreThreadRequest;
+use App\Http\Requests\UpdateThreadRequest;
 use App\Models\Channel;
 use App\Models\Thread;
 use App\Models\Trending;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Request;
-use Illuminate\Support\Str;
 
 class ThreadsController extends Controller
 {
@@ -31,7 +30,7 @@ class ThreadsController extends Controller
      * @param Channel $channel
      * @param ThreadFilters $filters
      * @param Trending $trending
-     * @return \Illuminate\Contracts\View\View|\Illuminate\Database\Eloquent\Collection
+     * @return View|\Illuminate\Database\Eloquent\Collection
      */
     public function index(Channel $channel, ThreadFilters $filters, Trending $trending)
     {
@@ -66,7 +65,7 @@ class ThreadsController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function create()
     {
@@ -78,7 +77,6 @@ class ThreadsController extends Controller
      *
      * @param StoreThreadRequest $request
      * @return \Illuminate\Http\RedirectResponse
-     * @throws AuthorizationException
      */
     public function store(StoreThreadRequest $request)
     {
@@ -100,7 +98,7 @@ class ThreadsController extends Controller
      * @param Channel $channel
      * @param Thread $thread
      * @param Trending $trending
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function show(Channel $channel, Thread $thread, Trending $trending)
     {
@@ -126,13 +124,15 @@ class ThreadsController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param StoreReplyRequest $request
+     * @param UpdateThreadRequest $request
+     * @param Channel $channel
      * @param Thread $thread
-     * @return void
+     * @return Thread[]|bool
      */
-    public function update(Channel $channel, Thread $thread)
+    public function update(UpdateThreadRequest $request, Channel $channel, Thread $thread)
     {
-        //
+        return tap($thread)
+            ->update($request->validated());
     }
 
     /**
@@ -142,6 +142,7 @@ class ThreadsController extends Controller
      * @param Thread $thread
      * @return \Illuminate\Http\RedirectResponse
      * @throws AuthorizationException
+     * @throws \Exception
      */
     public function destroy(Channel $channel, Thread $thread)
     {

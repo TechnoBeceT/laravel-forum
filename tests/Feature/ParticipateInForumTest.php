@@ -4,12 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Reply;
 use App\Models\Thread;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ParticipateInForumTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     /** @test */
     function unauthenticated_users_may_not_add_replies()
@@ -125,7 +125,7 @@ class ParticipateInForumTest extends TestCase
         $thread = create(Thread::class);
 
         $reply = make(Reply::class, [
-            'body'  => 'My simple reply'
+            'body' => 'My simple reply'
         ]);
 
         $this->post($thread->path() . '/replies', $reply->toArray())

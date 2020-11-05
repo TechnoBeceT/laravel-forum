@@ -1,0 +1,7 @@
+version: "2"
+syncs:
+  laravel-project-sync:
+    src: '/home/technobecet/Projects/laravel-forum'
+    sync_excludes: ['docker']
+  db-data-sync:
+    src: './db-data'

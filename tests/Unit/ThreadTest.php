@@ -7,14 +7,13 @@ use App\Models\Reply;
 use App\Models\Thread;
 use App\Models\User;
 use App\Notifications\ThreadWasUpdated;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Redis;
 use Tests\TestCase;
 
 class ThreadTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     protected $thread;
 
@@ -133,5 +132,19 @@ class ThreadTest extends TestCase
         $this->assertFalse($this->thread->locked);
         $this->thread->update(['locked' => true]);
         $this->assertTrue(!!$this->thread->locked);
+    }
+
+    /** @test */
+    function a_threads_body_is_sanitized_automatically()
+    {
+        $thread = make(Thread::class, ['body' => '<script>alert("bad")</script><p>This is okay.</p>']);
+        $this->assertEquals($thread->body, '<p>This is okay.</p>');
+    }
+
+    /** @test */
+    function a_threads_title_is_sanitized_automatically()
+    {
+        $thread = make(Thread::class, ['title' => '<script>alert("bad")</script><p>This is okay.</p>']);
+        $this->assertEquals($thread->title, '<p>This is okay.</p>');
     }
 }

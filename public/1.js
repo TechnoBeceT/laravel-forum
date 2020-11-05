@@ -1138,9 +1138,9 @@ var render = function() {
         ]),
         _vm._v(" "),
         _c("div", { staticClass: "flex" }, [
-          _vm.authorize("owns", _vm.reply)
-            ? _c("div", { staticClass: "flex w-1/2" }, [
-                _c(
+          _c("div", { staticClass: "flex w-1/2" }, [
+            _vm.authorize("owns", _vm.reply) || _vm.authorize("isAdmin")
+              ? _c(
                   "button",
                   {
                     staticClass:
@@ -1148,9 +1148,11 @@ var render = function() {
                     on: { click: _vm.editReply }
                   },
                   [_vm._v("\n                    Edit\n                ")]
-                ),
-                _vm._v(" "),
-                _c(
+                )
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.authorize("owns", _vm.reply) || _vm.authorize("isAdmin")
+              ? _c(
                   "button",
                   {
                     staticClass:
@@ -1159,8 +1161,8 @@ var render = function() {
                   },
                   [_vm._v("\n                    DELETE\n                ")]
                 )
-              ])
-            : _vm._e(),
+              : _vm._e()
+          ]),
           _vm._v(" "),
           _c("div", { staticClass: "w-1/2 text-right" }, [
             _vm.authorize("owns", _vm.reply.thread)

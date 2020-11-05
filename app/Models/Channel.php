@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Channel extends Model
 {
@@ -22,5 +23,17 @@ class Channel extends Model
     public function threads()
     {
         return $this->hasMany(Thread::class, 'channel_id');
+    }
+
+    public function setSlugAttribute($value)
+    {
+        $slug = Str::slug($value);
+        $original = $slug;
+        $count = 2;
+
+        while (static::whereSlug($slug)->exists()) {
+            $slug = "{$original}-" . $count++;
+        }
+        $this->attributes['slug'] = $slug;
     }
 }

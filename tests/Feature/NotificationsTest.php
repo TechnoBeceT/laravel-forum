@@ -2,15 +2,15 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use App\Models\User;
-use App\Models\Thread;
 use App\Models\Notification;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use App\Models\Thread;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class NotificationsTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     public function setUp(): void
     {
@@ -29,14 +29,14 @@ class NotificationsTest extends TestCase
         $this->assertCount(0, auth()->user()->notifications);
 
         $thread->addReply([
-            'user_id'   => auth()->id(),
-            'body'      => 'Some reply here'
+            'user_id' => auth()->id(),
+            'body' => 'Some reply here'
         ]);
         $this->assertCount(0, auth()->user()->notifications);
 
         $thread->addReply([
-            'user_id'   => create(User::class)->id,
-            'body'      => 'Some reply here'
+            'user_id' => create(User::class)->id,
+            'body' => 'Some reply here'
         ]);
         $this->assertCount(1, auth()->user()->fresh()->notifications);
     }
@@ -45,7 +45,7 @@ class NotificationsTest extends TestCase
     function a_user_can_fetch_their_unread_notifications()
     {
         create(Notification::class);
-        
+
         $this->assertCount(1, $this->getJson('profiles/' . auth()->user()->username . '/notifications')->json());
     }
 

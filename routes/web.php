@@ -50,10 +50,11 @@ Route::get('/register', [RegisteredUserController::class, 'create'])
 Route::post('/register', [RegisteredUserController::class, 'store'])
     ->middleware(['guest']);
 
+Route::get('threads/search', [\App\Http\Controllers\SearchController::class, 'show'])->name('search');
 Route::resource('threads', ThreadsController::class)->except(['show', 'index', 'destroy']);
 Route::get('threads/{channel?}', [ThreadsController::class, 'index'])->name('threads.index');
 Route::get('threads/{channel}/{thread}', [ThreadsController::class, 'show'])->name('threads.show');
-//Route::patch('threads/{channel}/{thread}', [ThreadsController::class, 'update'])->name('threads.update');
+Route::patch('threads/{channel}/{thread}', [ThreadsController::class, 'update'])->name('threads.update');
 Route::post('locked-threads/{thread}', [LockedThreadsController::class, 'store'])->name('locked-threads.store');
 Route::delete('locked-threads/{thread}', [LockedThreadsController::class, 'destroy'])->name('locked-threads.destroy');
 Route::delete('threads/{channel}/{thread}', [ThreadsController::class, 'destroy'])->name('threads.destory');

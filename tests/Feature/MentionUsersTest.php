@@ -5,12 +5,12 @@ namespace Tests\Feature;
 use App\Models\Reply;
 use App\Models\Thread;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class MentionUsersTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     /** @test */
     function mentioned_users_in_a_reply_are_notified()
@@ -24,7 +24,7 @@ class MentionUsersTest extends TestCase
         $thread = create(Thread::class);
 
         $reply = make(Reply::class, [
-            'user_id'   => $jane->id,
+            'user_id' => $jane->id,
             'body' => '@JohnDoe look at this. Also @FrankDoe.'
         ]);
 

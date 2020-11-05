@@ -1,0 +1,19 @@
+version: '3.7'
+services:
+  api:
+    volumes:
+      - laravel-project-sync:/var/www/laravel:nocopy
+  db:
+    volumes:
+      - db-data-sync:/var/lib/mysql:nocopy
+  nginx:
+    volumes:
+      - ./docker-compose/nginx/conf.d:/etc/nginx/conf.d
+      - ./docker-compose/nginx/includes:/etc/nginx/includes
+      - laravel-project-sync:/var/www/laravel:nocopy
+volumes:
+  laravel-project-sync:
+    external: true
+  db-data-sync:
+    external: true
+

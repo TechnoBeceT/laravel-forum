@@ -6,13 +6,12 @@ use App\Models\Channel;
 use App\Models\Reply;
 use App\Models\Thread;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ReadThreadsTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     public function setUp(): void
     {
@@ -44,7 +43,7 @@ class ReadThreadsTest extends TestCase
             'id' => $reply->id,
             'thread_id' => $reply->thread_id,
             'body' => $reply->body
-            ]);
+        ]);
         $this->assertEquals(1, $reply->thread->fresh()->replies_count);
     }
 
@@ -86,7 +85,7 @@ class ReadThreadsTest extends TestCase
 
         $response = $this->getJson('threads?popular=1')->json();
 
-        $this->assertEquals([3,2, 0], array_column($response['data'], 'replies_count'));
+        $this->assertEquals([3, 2, 0], array_column($response['data'], 'replies_count'));
     }
 
     /** @test */

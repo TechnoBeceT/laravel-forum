@@ -42613,6 +42613,9 @@ Vue.component("paginator", function () {
 Vue.component("user-notifications", function () {
   return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./components/UserNotifications.vue */ "./resources/js/components/UserNotifications.vue"));
 });
+Vue.component("wysiwyg", function () {
+  return Promise.all(/*! import() */[__webpack_require__.e(6), __webpack_require__.e(7)]).then(__webpack_require__.bind(null, /*! ./components/Wysiwyg.vue */ "./resources/js/components/Wysiwyg.vue"));
+});
 var app = new Vue({
   el: '#app'
 });
@@ -42714,8 +42717,8 @@ window.flash = function (message) {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! /home/technobecet/Projects/laravel-forum/resources/js/app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! /home/technobecet/Projects/laravel-forum/resources/css/app.css */"./resources/css/app.css");
+__webpack_require__(/*! /var/www/laravel/resources/js/app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! /var/www/laravel/resources/css/app.css */"./resources/css/app.css");
 
 
 /***/ })

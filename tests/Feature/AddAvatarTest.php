@@ -2,14 +2,14 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AddAvatarTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     /** @test */
     public function only_members_can_add_avatars()
@@ -39,8 +39,8 @@ class AddAvatarTest extends TestCase
             'avatar' => $file = UploadedFile::fake()->image('avatar.jpg')
         ]);
 
-        $this->assertEquals('avatars/'. $file->hashName(), auth()->user()->profile_photo_path);
+        $this->assertEquals('avatars/' . $file->hashName(), auth()->user()->profile_photo_path);
 
-        Storage::disk('public')->assertExists('avatars/'. $file->hashName());
+        Storage::disk('public')->assertExists('avatars/' . $file->hashName());
     }
 }

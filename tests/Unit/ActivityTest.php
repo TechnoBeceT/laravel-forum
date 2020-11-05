@@ -6,12 +6,12 @@ use App\Models\Activity;
 use App\Models\Reply;
 use App\Models\Thread;
 use Carbon\Carbon;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ActivityTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     /** @test */
     function it_records_activity_when_a_thread_is_created()
@@ -21,10 +21,10 @@ class ActivityTest extends TestCase
         $thread = create(Thread::class);
 
         $this->assertDatabaseHas('activities', [
-            'type'          => 'created_thread',
-            'user_id'       => auth()->id(),
-            'subject_id'    => $thread->id,
-            'subject_type'  => get_class($thread)
+            'type' => 'created_thread',
+            'user_id' => auth()->id(),
+            'subject_id' => $thread->id,
+            'subject_type' => get_class($thread)
         ]);
 
         $activity = Activity::first();
@@ -36,7 +36,7 @@ class ActivityTest extends TestCase
     function it_records_activity_when_a_reply_is_created()
     {
         $this->signIn();
-        
+
         $reply = create(Reply::class);
 
         $this->assertEquals(2, Activity::count());
@@ -46,7 +46,7 @@ class ActivityTest extends TestCase
     function it_records_activity_when_a_reply_is_favorited()
     {
         $this->signIn();
-        
+
         $reply = create(Reply::class);
 
         $this->post('replies/' . $reply->id . '/favorites');

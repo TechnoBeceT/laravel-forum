@@ -50,17 +50,25 @@
                                 </div>
                                 @can('update', $thread)
                                 <div class="w-1/2 text-right">
-                                    <form method="POST" action="{{ $thread->path() }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit"
-                                        class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
+                                    <div class="flex right-0 float-right flex-col">
+                                        <form method="POST" action="{{ $thread->path() }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
                                         text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
                                         focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
                                         transition ease-in-out duration-150">
-                                            Delete
+                                                Delete
+                                            </button>
+                                        </form>
+                                        <button class="inline-flex items-center px-1 py-1 bg-blue-600 border border-transparent rounded-md font-normal
+                                        text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900
+                                        focus:outline-none focus:border-blue-900 focus:shadow-outline-blue disabled:opacity-25
+                                        transition ease-in-out duration-150 mt-1">
+                                            Update
                                         </button>
-                                    </form>
+                                    </div>
                                 </div>
                                 @endcan
                             </div>

@@ -4,13 +4,12 @@ namespace Tests\Unit;
 
 use App\Models\Channel;
 use App\Models\Thread;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ChannelTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     public function setUp(): void
     {
@@ -23,7 +22,7 @@ class ChannelTest extends TestCase
     function a_channel_has_threads()
     {
         $thread = create(Thread::class, ['channel_id' => $this->channel->id]);
-        
+
         $this->assertTrue($this->channel->threads->contains($thread));
     }
 }

@@ -12,6 +12,9 @@ Vue.component("paginator", () =>
 Vue.component("user-notifications", () =>
     import ("./components/UserNotifications.vue"));
 
+Vue.component("wysiwyg", () =>
+    import ("./components/Wysiwyg.vue"));
+
 const app = new Vue({
     el: '#app'
 });

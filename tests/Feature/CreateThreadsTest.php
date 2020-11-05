@@ -6,12 +6,13 @@ use App\Models\Activity;
 use App\Models\Channel;
 use App\Models\Reply;
 use App\Models\Thread;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CreateThreadsTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     /** @test */
     function guests_may_not_create_threads()
@@ -26,7 +27,7 @@ class CreateThreadsTest extends TestCase
     }
 
     /** @test */
-    function an_authenticated_user_can_create_new_forum_threads ()
+    function an_authenticated_user_can_create_new_forum_threads()
     {
         $this->signIn();
 
@@ -44,6 +45,15 @@ class CreateThreadsTest extends TestCase
     {
         $this->publishThread(['title' => null])
             ->assertSessionHasErrors('title');
+    }
+
+    function publishThread($overrides = [])
+    {
+        $this->withExceptionHandling()->signIn();
+
+        $thread = make(Thread::class, $overrides);
+
+        return $this->post('/threads', $thread->toArray());
     }
 
     /** @test */
@@ -122,12 +132,47 @@ class CreateThreadsTest extends TestCase
         $this->assertEquals(0, Activity::count());
     }
 
-    function publishThread($overrides = [])
+    /** @test */
+    function a_thread_can_be_updated_its_creator()
     {
-        $this->withExceptionHandling()->signIn();
+        $this->signIn();
 
-        $thread = make(Thread::class, $overrides);
+        $thread = create(Thread::class, ['user_id' => auth()->id()]);
 
-        return $this->post('/threads', $thread->toArray());
+        $this->patchJson($thread->path(), [
+            'title' => 'Changed',
+            'body' => 'Changed body'
+        ]);
+        $this->assertEquals('Changed', $thread->fresh()->title);
+        $this->assertEquals('Changed body', $thread->fresh()->body);
+    }
+
+    /** @test */
+    function unauthorized_users_may_not_be_update_threads()
+    {
+        $this->withExceptionHandling();
+        $this->signIn();
+
+        $thread = create(Thread::class, ['user_id' => create(User::class)]);
+
+        $this->patchJson($thread->path(), [
+            'title' => 'Changed',
+            'body' => 'Changed body'
+        ])->assertStatus(403);
+    }
+
+    /** @test */
+    function a_thread_requires_a_title_and_body_to_be_updated()
+    {
+        $this->withExceptionHandling();
+        $this->signIn();
+
+        $thread = create(Thread::class, ['user_id' => auth()->id()]);
+        $this->patch($thread->path(), [
+            'title' => 'Changed',
+        ])->assertSessionHasErrors('body');
+        $this->patch($thread->path(), [
+            'body' => 'Changed',
+        ])->assertSessionHasErrors('title');
     }
 }
